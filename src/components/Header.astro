@@ -50,7 +50,7 @@ function isActive(href: string) {
         {SITE_CONFIG.navLinks.map((link) => (
           <a
             href={link.href}
-            class={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
+            class={`px-3.5 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 ${
               isActive(link.href)
                 ? 'text-amber-300 bg-amber-500/20 border border-amber-500/40 shadow-sm'
                 : 'text-slate-100 hover:text-amber-400 hover:bg-slate-800/80'
@@ -64,7 +64,7 @@ function isActive(href: string) {
         <button
           type="button"
           id="header-search-trigger"
-          class="ml-2 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#081736] border border-amber-500/40 text-xs font-bold text-amber-400 hover:text-white hover:border-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer shadow-md"
+          class="ml-2 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#081736] border border-amber-500/40 text-xs font-bold whitespace-nowrap text-amber-400 hover:text-white hover:border-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer shadow-md"
           aria-label="Open Spotlight Search"
         >
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -151,7 +151,7 @@ function isActive(href: string) {
       <button
         type="button"
         id="mobile-search-trigger"
-        class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 border border-amber-500/30 text-sm font-bold text-white hover:border-amber-400"
+        class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 border border-amber-500/30 text-sm font-bold whitespace-nowrap text-white hover:border-amber-400"
       >
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

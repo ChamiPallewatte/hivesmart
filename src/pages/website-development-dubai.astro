@@ -115,16 +115,17 @@ const breadcrumbs = [
           location="uae"
           serviceName="Website Development Dubai"
           customMessage="Hi HiveSmart Dubai, I'm looking for Website Development services in Dubai / UAE."
-          label="WhatsApp Dubai Team (+971 54 771 5370)"
+          label="WhatsApp Dubai (+971)"
           variant="secondary"
           size="lg"
           placement="dubai_landing_hero"
+          class="w-full sm:w-auto"
         />
         <a
           href={`tel:${SITE_CONFIG.contacts.dubai.phoneTel}`}
-          class="w-full sm:w-auto px-7 py-4 rounded-xl text-sm font-bold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
+          class="w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap px-7 py-3.5 rounded-xl text-base font-semibold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
         >
-          Call Dubai Direct: {SITE_CONFIG.contacts.dubai.phoneDisplay}
+          Call: {SITE_CONFIG.contacts.dubai.phoneDisplay}
         </a>
       </div>
     </header>

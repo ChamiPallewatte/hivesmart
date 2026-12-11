@@ -115,16 +115,17 @@ const breadcrumbs = [
           location="lk"
           serviceName="Website Development Sri Lanka"
           customMessage="Hi HiveSmart Sri Lanka, I'm interested in Website Development services for my business."
-          label="WhatsApp Sri Lanka Team (+94 77 809 1278)"
+          label="WhatsApp Sri Lanka (+94)"
           variant="primary"
           size="lg"
           placement="sri_lanka_landing_hero"
+          class="w-full sm:w-auto"
         />
         <a
           href={`tel:${SITE_CONFIG.contacts.sriLanka.phoneTel}`}
-          class="w-full sm:w-auto px-7 py-4 rounded-xl text-sm font-bold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
+          class="w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap px-7 py-3.5 rounded-xl text-base font-semibold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
         >
-          Call Sri Lanka Direct: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}
+          Call: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}
         </a>
       </div>
     </header>

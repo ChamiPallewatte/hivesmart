@@ -33,24 +33,24 @@ const {
     </p>
 
     <!-- WhatsApp Dual Region Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto">
       <WhatsAppButton
         location="lk"
         serviceName={serviceName}
         variant="primary"
         size="lg"
-        fullWidth={true}
         label="WhatsApp Sri Lanka (+94)"
         placement="final_cta"
+        class="w-full sm:w-auto"
       />
       <WhatsAppButton
         location="uae"
         serviceName={serviceName}
         variant="secondary"
         size="lg"
-        fullWidth={true}
         label="WhatsApp Dubai (+971)"
         placement="final_cta"
+        class="w-full sm:w-auto"
       />
     </div>
 
