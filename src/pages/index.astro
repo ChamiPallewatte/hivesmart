@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import CTA from '../components/CTA.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
 import PricingTiers from '../components/PricingTiers.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { SERVICES } from '../config/services';
@@ -176,7 +177,10 @@ const processSteps = [
     </div>
   </section>
 
-  <!-- 3b. Transparent Pricing Packages (500 AED / 50,000 LKR) -->
+  <!-- 3b. Portfolio Showcase (Non-linked visual showcases) -->
+  <PortfolioSection />
+
+  <!-- 3c. Transparent Pricing Packages (500 AED / 50,000 LKR) -->
   <PricingTiers defaultRegion="dubai" showSwitcher={true} />
 
   <!-- 4. 5-Step Engineering Architecture -->

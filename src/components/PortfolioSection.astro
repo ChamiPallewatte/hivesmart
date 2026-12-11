@@ -1,0 +1,156 @@
+---
+import Icon from './Icon.astro';
+
+interface ProjectItem {
+  title: string;
+  category: string;
+  region: string;
+  flag: 'uae' | 'lk';
+  metric: string;
+  summary: string;
+  highlights: string[];
+  accent: 'gold' | 'emerald' | 'sky';
+  mockupType: 'realestate' | 'corporate' | 'ecommerce' | 'clinic';
+}
+
+const projects: ProjectItem[] = [
+  {
+    title: 'Dubai Real Estate & Property Platform',
+    category: 'Custom Website',
+    region: 'Dubai, UAE',
+    flag: 'uae',
+    metric: '0.4s Load • 99 PageSpeed',
+    summary:
+      'Bilingual English & Arabic property showcase built for fast mobile browsing and instant WhatsApp agent inquiries.',
+    highlights: ['English / Arabic (RTL)', 'Interactive Property Search', 'Direct WhatsApp Routing'],
+    accent: 'gold',
+    mockupType: 'realestate'
+  },
+  {
+    title: 'Sri Lanka Corporate & Export Website',
+    category: 'Business Website',
+    region: 'Colombo, Sri Lanka',
+    flag: 'lk',
+    metric: '98 Lighthouse • SEO Ready',
+    summary:
+      'Modern corporate presence engineered for international credibility, fast 4G loading, and Google Sri Lanka visibility.',
+    highlights: ['Clean Semantic SEO', 'Sub-Second 4G Speed', 'Product Catalog & Quote Flow'],
+    accent: 'emerald',
+    mockupType: 'corporate'
+  },
+  {
+    title: 'UAE Luxury Retail & Ecommerce Store',
+    category: 'Ecommerce Platform',
+    region: 'Dubai, UAE',
+    flag: 'uae',
+    metric: '1-Tap Mobile Checkout',
+    summary:
+      'High-converting online storefront with AED pricing, UAE payment gateway support, and automated WhatsApp order alerts.',
+    highlights: ['Stripe & Telr Ready', 'Mobile-First Cart UX', 'WhatsApp Order Recovery'],
+    accent: 'sky',
+    mockupType: 'ecommerce'
+  },
+  {
+    title: 'Medical Clinic & Appointment Website',
+    category: 'WordPress Build',
+    region: 'Kandy & Kegalle, LK',
+    flag: 'lk',
+    metric: '96 Mobile Score',
+    summary:
+      'Zero-bloat WordPress clinic portal featuring specialist profiles, service guides, and 1-tap WhatsApp appointment booking.',
+    highlights: ['Custom Block Theme', 'Doctor & Service Pages', 'Instant WhatsApp Booking'],
+    accent: 'emerald',
+    mockupType: 'clinic'
+  }
+];
+---
+
+<section class="py-20 bg-[#040b1b] border-t border-slate-800/80" id="portfolio">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
+        <Icon name="globe" class="w-4 h-4" />
+        <span>Featured Work</span>
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4 tracking-tight">
+        Websites Engineered for <span class="text-gradient-gold">Dubai &amp; Sri Lanka</span>
+      </h2>
+      <p class="text-base sm:text-xl text-slate-200 leading-relaxed">
+        Selected web solutions crafted for speed, modern design, and direct customer inquiries.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {projects.map((project) => (
+        <article class="rounded-3xl bg-[#081736] border border-amber-500/25 hover:border-amber-400/60 overflow-hidden shadow-2xl transition-all card-glow-hover flex flex-col justify-between">
+          <!-- Clean Visual Browser Preview Mockup (Non-linked) -->
+          <div class="bg-[#050e22] border-b border-slate-800 p-5">
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-700/80 overflow-hidden shadow-inner">
+              <!-- Browser Top Chrome -->
+              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 border-b border-slate-800">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-300">{project.category}</span>
+                <span class="text-xs font-bold text-amber-300 font-mono">{project.metric}</span>
+              </div>
+
+              <!-- Wireframe Preview Body -->
+              <div class="p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="space-y-2 w-2/3">
+                    <div class="h-3 w-24 rounded-full bg-amber-400/40"></div>
+                    <div class="h-4 w-4/5 rounded-lg bg-white/85"></div>
+                    <div class="h-3 w-3/5 rounded-lg bg-slate-400/40"></div>
+                  </div>
+                  <div class="w-16 h-12 rounded-xl bg-gradient-to-br from-amber-400/25 to-emerald-500/20 border border-amber-400/30 flex items-center justify-center">
+                    <Icon name={project.mockupType === 'ecommerce' ? 'bolt' : project.mockupType === 'clinic' ? 'shield' : 'globe'} class="w-6 h-6 text-amber-300" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                  <div class="h-10 rounded-xl bg-slate-800/90 border border-slate-700/60"></div>
+                  <div class="h-10 rounded-xl bg-slate-800/90 border border-slate-700/60"></div>
+                  <div class="h-10 rounded-xl bg-emerald-700/30 border border-emerald-500/40"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details -->
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 text-sm font-bold text-amber-300">
+                  <Icon name={project.flag} class="w-5 h-3.5" />
+                  <span>{project.region}</span>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-900 text-slate-200 border border-slate-700 whitespace-nowrap">
+                  {project.category}
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-black text-white mb-2.5">
+                {project.title}
+              </h3>
+
+              <p class="text-base text-slate-200 leading-relaxed mb-5">
+                {project.summary}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+              {project.highlights.map((tag) => (
+                <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-1 rounded-xl bg-slate-900/90 text-slate-100 border border-slate-700">
+                  <Icon name="check" class="w-3.5 h-3.5 text-emerald-400" />
+                  <span>{tag}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
