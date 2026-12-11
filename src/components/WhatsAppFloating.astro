@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG } from '../config/site';
 import { buildWhatsAppUrl, getWhatsAppTrackingAttributes } from '../lib/whatsapp/links';
+import Icon from './Icon.astro';
 
 const lkUrl = buildWhatsAppUrl({ location: 'lk', placement: 'floating_widget' });
 const uaeUrl = buildWhatsAppUrl({ location: 'uae', placement: 'floating_widget' });
@@ -48,7 +49,7 @@ const uaeTracking = getWhatsAppTrackingAttributes({ location: 'uae', placement: 
         {...lkTracking}
       >
         <div class="flex items-center gap-2.5">
-          <span class="text-xl leading-none">🇱🇰</span>
+          <Icon name="lk" class="w-6 h-4" />
           <div class="text-left">
             <p class="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">Sri Lanka Hub</p>
             <p class="text-[11px] text-slate-400">{SITE_CONFIG.contacts.sriLanka.phoneDisplay}</p>
@@ -66,7 +67,7 @@ const uaeTracking = getWhatsAppTrackingAttributes({ location: 'uae', placement: 
         {...uaeTracking}
       >
         <div class="flex items-center gap-2.5">
-          <span class="text-xl leading-none">🇦🇪</span>
+          <Icon name="uae" class="w-6 h-4" />
           <div class="text-left">
             <p class="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">Dubai / UAE Hub</p>
             <p class="text-[11px] text-slate-400">{SITE_CONFIG.contacts.dubai.phoneDisplay}</p>

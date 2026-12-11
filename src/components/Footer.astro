@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG } from '../config/site';
 import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -83,7 +84,7 @@ const currentYear = new Date().getFullYear();
       <!-- Sri Lanka Regional Hub -->
       <div class="space-y-3.5">
         <div class="flex items-center gap-2">
-          <span class="text-lg">🇱🇰</span>
+          <Icon name="lk" class="w-5 h-3.5" />
           <p class="text-sm font-bold uppercase tracking-wider text-white">Sri Lanka Office</p>
         </div>
         <p class="text-sm text-slate-300 leading-snug">
@@ -116,7 +117,7 @@ const currentYear = new Date().getFullYear();
       <!-- Dubai UAE Regional Hub -->
       <div class="space-y-3.5">
         <div class="flex items-center gap-2">
-          <span class="text-lg">🇦🇪</span>
+          <Icon name="uae" class="w-5 h-3.5" />
           <p class="text-sm font-bold uppercase tracking-wider text-white">Dubai / UAE Office</p>
         </div>
         <p class="text-sm text-slate-300 leading-snug">

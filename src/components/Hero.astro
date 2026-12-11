@@ -2,6 +2,7 @@
 import { SITE_CONFIG } from '../config/site';
 import SearchBar from './SearchBar.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
 ---
 
 <section class="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-36 bg-[#050e22] text-white">
@@ -43,10 +44,17 @@ import WhatsAppButton from './WhatsAppButton.astro';
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
       </span>
-      <span class="text-xs font-semibold text-slate-200">
-        Website Development Hubs: 
-        <a href="/website-development-sri-lanka/" class="text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2">🇱🇰 Sri Lanka</a> &amp; 
-        <a href="/website-development-dubai/" class="text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2">🇦🇪 Dubai (UAE)</a>
+      <span class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5 flex-wrap justify-center">
+        <span>Website Development Hubs:</span>
+        <a href="/website-development-sri-lanka/" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2">
+          <Icon name="lk" class="w-4 h-3" />
+          <span>Sri Lanka</span>
+        </a>
+        <span>&amp;</span>
+        <a href="/website-development-dubai/" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2">
+          <Icon name="uae" class="w-4 h-3" />
+          <span>Dubai (UAE)</span>
+        </a>
       </span>
     </div>
 

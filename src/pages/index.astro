@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import CTA from '../components/CTA.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 import { SERVICES } from '../config/services';
 import { getAllPosts } from '../lib/database/initial-posts';
 import { getFAQSchema } from '../lib/seo/schema';
@@ -38,15 +39,15 @@ const homeFaqs = [
 const homeSchema = getFAQSchema(homeFaqs);
 
 // Tech Stack Showcase
-const techStack = [
-  { name: 'Astro 7', role: 'Zero-JS Core', icon: '🚀' },
-  { name: 'Cloudflare Edge', role: '300+ Global PoPs', icon: '⚡' },
-  { name: 'TypeScript', role: 'Strict Type Safety', icon: '🛡️' },
-  { name: 'Flutter & iOS', role: 'Native Performance', icon: '📱' },
-  { name: 'WordPress & WooCommerce', role: 'Custom Themes', icon: '⚙️' },
-  { name: 'Tailwind CSS v4', role: 'Modern UI Engine', icon: '🎨' },
-  { name: 'SQLite & D1', role: 'Edge Database', icon: '🗄️' },
-  { name: 'WhatsApp API', role: 'Instant Conversion', icon: '💬' }
+const techStack: { name: string; role: string; icon: IconName }[] = [
+  { name: 'Astro 7', role: 'Zero-JS Core', icon: 'rocket' },
+  { name: 'Cloudflare Edge', role: '300+ Global PoPs', icon: 'bolt' },
+  { name: 'TypeScript', role: 'Strict Type Safety', icon: 'shield' },
+  { name: 'Flutter & iOS', role: 'Native Performance', icon: 'smartphone' },
+  { name: 'WordPress & WooCommerce', role: 'Custom Themes', icon: 'settings' },
+  { name: 'Tailwind CSS v4', role: 'Modern UI Engine', icon: 'palette' },
+  { name: 'SQLite & D1', role: 'Edge Database', icon: 'database' },
+  { name: 'WhatsApp API', role: 'Instant Conversion', icon: 'chat' }
 ];
 
 // 5-Step Engineering Process
@@ -109,7 +110,7 @@ const processSteps = [
         <div class="flex items-center gap-3 overflow-x-auto w-full md:w-auto py-2 no-scrollbar">
           {techStack.map((tech) => (
             <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 whitespace-nowrap hover:border-amber-500/50 transition-colors">
-              <span>{tech.icon}</span>
+              <Icon name={tech.icon} class="w-4 h-4 text-amber-400" />
               <span class="font-bold text-white">{tech.name}</span>
               <span class="text-[10px] text-amber-300 font-mono">({tech.role})</span>
             </div>
@@ -161,13 +162,15 @@ const processSteps = [
           href="/website-development-dubai/"
           class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#081736] hover:bg-slate-800 text-slate-100 hover:text-amber-300 border border-slate-700 hover:border-amber-400 text-sm font-bold whitespace-nowrap shadow-lg transition-all"
         >
-          <span>🇦🇪 Website Development Dubai</span>
+          <Icon name="uae" class="w-5 h-3.5" />
+          <span>Website Development Dubai</span>
         </a>
         <a
           href="/website-development-sri-lanka/"
           class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#081736] hover:bg-slate-800 text-slate-100 hover:text-amber-300 border border-slate-700 hover:border-amber-400 text-sm font-bold whitespace-nowrap shadow-lg transition-all"
         >
-          <span>🇱🇰 Website Development Sri Lanka</span>
+          <Icon name="lk" class="w-5 h-3.5" />
+          <span>Website Development Sri Lanka</span>
         </a>
       </div>
 
@@ -205,7 +208,7 @@ const processSteps = [
             </div>
             <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-amber-300 font-mono">
               <span>Phase {p.step}</span>
-              <span>✓ Verified</span>
+              <span class="inline-flex items-center gap-1"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400" /> Verified</span>
             </div>
           </div>
         ))}
@@ -229,8 +232,8 @@ const processSteps = [
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         <div class="p-8 rounded-3xl glass-panel-luxury card-glow-hover">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center font-bold text-2xl mb-6">
-            ⚡
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center mb-6">
+            <Icon name="bolt" class="w-6 h-6" />
           </div>
           <h3 class="text-xl font-bold text-white mb-2">Sub-Second Global Edge Speeds</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -239,8 +242,8 @@ const processSteps = [
         </div>
 
         <div class="p-8 rounded-3xl glass-panel-luxury card-glow-hover">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-2xl mb-6">
-            💬
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-6">
+            <Icon name="chat" class="w-6 h-6" />
           </div>
           <h3 class="text-xl font-bold text-white mb-2">Zero-Friction WhatsApp Funnels</h3>
           <p class="text-sm text-slate-300 leading-relaxed">
@@ -249,8 +252,8 @@ const processSteps = [
         </div>
 
         <div class="p-8 rounded-3xl glass-panel-luxury card-glow-hover">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center font-bold text-2xl mb-6">
-            🛡️
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center mb-6">
+            <Icon name="shield" class="w-6 h-6" />
           </div>
           <h3 class="text-xl font-bold text-white mb-2">Clean, Plugin-Free Architecture</h3>
           <p class="text-sm text-slate-300 leading-relaxed">

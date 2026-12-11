@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 
 const breadcrumbs = [
@@ -52,19 +53,19 @@ const breadcrumbs = [
           <h3 class="text-xl font-black text-amber-400">Our Core Principles</h3>
           <ul class="space-y-4 text-sm text-slate-200">
             <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold text-base">✓</span>
+              <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
               <span><strong>Sub-Second Speed:</strong> Websites should load instantly without frustrating visitors on mobile networks.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold text-base">✓</span>
+              <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
               <span><strong>Radical Transparency:</strong> Clear milestones, documented codebases, and direct communication with lead architects.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold text-base">✓</span>
+              <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
               <span><strong>Direct Conversions:</strong> Replacing slow, unresponded email contact forms with single-tap instant WhatsApp funnels.</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="text-emerald-400 font-bold text-base">✓</span>
+              <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
               <span><strong>Zero Lock-In:</strong> You own 100% of your code, repository, hosting account, and creative assets.</span>
             </li>
           </ul>
@@ -86,7 +87,7 @@ const breadcrumbs = [
         <div class="p-8 rounded-3xl bg-[#081736] border border-amber-500/25 shadow-xl flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-4">
-              <span class="text-3xl">🇱🇰</span>
+              <Icon name="lk" class="w-8 h-5.5" />
               <div>
                 <h3 class="text-xl font-bold text-white">Sri Lanka Headquarters</h3>
                 <p class="text-xs text-amber-400 font-mono">Software Engineering & Regional Delivery</p>
@@ -95,9 +96,9 @@ const breadcrumbs = [
             <p class="text-sm text-slate-300 leading-relaxed mb-6 font-normal">
               Located in Kegalle, Sri Lanka, our primary technical delivery team architects high-speed web apps, custom CMS platforms, and ATS-compliant CV architectures with exceptional cost efficiency.
             </p>
-            <div class="space-y-1.5 text-xs text-slate-300 border-t border-slate-800 pt-4 font-mono">
-              <p>📍 Location: {SITE_CONFIG.contacts.sriLanka.fullAddress}</p>
-              <p>📞 Phone: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}</p>
+            <div class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4 font-mono">
+              <p class="flex items-center gap-2"><Icon name="map-pin" class="w-4 h-4 text-amber-400" /><span>Location: {SITE_CONFIG.contacts.sriLanka.fullAddress}</span></p>
+              <p class="flex items-center gap-2"><Icon name="phone" class="w-4 h-4 text-amber-400" /><span>Phone: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}</span></p>
             </div>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800">
@@ -116,7 +117,7 @@ const breadcrumbs = [
         <div class="p-8 rounded-3xl bg-[#081736] border border-amber-500/25 shadow-xl flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-4">
-              <span class="text-3xl">🇦🇪</span>
+              <Icon name="uae" class="w-8 h-5.5" />
               <div>
                 <h3 class="text-xl font-bold text-white">Dubai / UAE Operations</h3>
                 <p class="text-xs text-amber-400 font-mono">Commercial Strategy & GCC Consulting</p>
@@ -125,9 +126,9 @@ const breadcrumbs = [
             <p class="text-sm text-slate-300 leading-relaxed mb-6 font-normal">
               Serving our Middle East corporate and startup clientele with bilingual technical consulting, high-ticket digital branding, and rapid WhatsApp business acquisition workflows.
             </p>
-            <div class="space-y-1.5 text-xs text-slate-300 border-t border-slate-800 pt-4 font-mono">
-              <p>📍 Location: {SITE_CONFIG.contacts.dubai.fullAddress}</p>
-              <p>📞 Phone: {SITE_CONFIG.contacts.dubai.phoneDisplay}</p>
+            <div class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4 font-mono">
+              <p class="flex items-center gap-2"><Icon name="map-pin" class="w-4 h-4 text-amber-400" /><span>Location: {SITE_CONFIG.contacts.dubai.fullAddress}</span></p>
+              <p class="flex items-center gap-2"><Icon name="phone" class="w-4 h-4 text-amber-400" /><span>Phone: {SITE_CONFIG.contacts.dubai.phoneDisplay}</span></p>
             </div>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800">

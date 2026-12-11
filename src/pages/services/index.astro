@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SearchBar from '../../components/SearchBar.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
 import { SERVICES } from '../../config/services';
 import { getServicesItemListSchema } from '../../lib/seo/schema';
 
@@ -78,8 +79,9 @@ const breadcrumbs = [
                   Service 0{idx + 1}
                 </span>
                 {service.isPrimary && (
-                  <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#081736]">
-                    ★ High-Demand Primary Service
+                  <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#081736]">
+                    <Icon name="star" class="w-3.5 h-3.5" />
+                    <span>High-Demand Primary Service</span>
                   </span>
                 )}
               </div>

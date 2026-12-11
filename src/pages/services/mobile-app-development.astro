@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
 import { getServiceBySlug, SERVICES } from '../../config/services';
 import { getServiceSchema, getFAQSchema } from '../../lib/seo/schema';
 
@@ -137,8 +138,8 @@ const breadcrumbs = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {service.benefits.map((b) => (
           <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center font-bold text-lg flex-shrink-0 mt-1">
-              ✓
+            <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+              <Icon name="check" class="w-5 h-5" />
             </div>
             <div>
               <h3 class="text-lg font-bold text-white mb-1">{b.title}</h3>

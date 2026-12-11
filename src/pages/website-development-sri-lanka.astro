@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getServiceBySlug } from '../config/services';
 import { getServiceSchema, getFAQSchema } from '../lib/seo/schema';
@@ -99,7 +100,8 @@ const breadcrumbs = [
     <!-- Hero -->
     <header class="max-w-4xl mx-auto text-center my-10 md:my-16">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black uppercase tracking-widest mb-6">
-        🇱🇰 Sri Lanka Engineering Hub • Kegalle &amp; Island-Wide
+        <Icon name="lk" class="w-4 h-3" />
+        <span>Sri Lanka Engineering Hub • Kegalle &amp; Island-Wide</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
@@ -150,7 +152,7 @@ const breadcrumbs = [
             <ul class="space-y-2">
               {item.points.map((pt) => (
                 <li class="text-xs text-slate-200 flex items-center gap-2 font-medium">
-                  <span class="text-emerald-400 font-bold">✓</span>
+                  <Icon name="check" class="w-4 h-4 text-emerald-400" />
                   <span>{pt}</span>
                 </li>
               ))}

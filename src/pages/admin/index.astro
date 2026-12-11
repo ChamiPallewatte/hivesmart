@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '../../config/site';
 import { SERVICES } from '../../config/services';
 import { getAllPosts, isPostPublished, type StaticBlogPost } from '../../lib/database/initial-posts';
 import { getBlogArticles, createBlogPost, deleteBlogPost } from '../../lib/database/db';
+import Icon from '../../components/Icon.astro';
 import '../../styles/global.css';
 
 export const prerender = false;
@@ -130,7 +131,7 @@ const posts = getAllPosts({ includeScheduled: true });
 
           {errorMessage && (
             <div class="mb-6 p-3.5 rounded-2xl bg-rose-950/80 border border-rose-800 text-rose-200 text-xs flex items-center gap-2">
-              <span>⚠️</span>
+              <Icon name="alert" class="w-4 h-4 text-rose-400" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -202,7 +203,7 @@ const posts = getAllPosts({ includeScheduled: true });
           {successMessage && (
             <div class="p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 text-sm flex items-center justify-between shadow-lg">
               <div class="flex items-center gap-2">
-                <span>✅</span>
+                <Icon name="check" class="w-4 h-4 text-emerald-400" />
                 <span>{successMessage}</span>
               </div>
               <a href="/blog/" target="_blank" class="text-xs font-bold underline hover:text-white">View in Public Blog →</a>
@@ -211,27 +212,32 @@ const posts = getAllPosts({ includeScheduled: true });
 
           {errorMessage && (
             <div class="p-4 rounded-2xl bg-rose-950/90 border border-rose-500/50 text-rose-200 text-sm flex items-center gap-2 shadow-lg">
-              <span>⚠️</span>
+              <Icon name="alert" class="w-4 h-4 text-rose-400" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <!-- Studio Navigation Tabs Bar -->
           <div class="flex items-center gap-2 border-b border-slate-800 pb-2 overflow-x-auto" id="studio-tabs">
-            <button type="button" data-tab="overview" class="tab-btn active px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap bg-amber-500 text-[#081736] transition-all cursor-pointer">
-              📊 Overview & System
+            <button type="button" data-tab="overview" class="tab-btn active inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap bg-amber-500 text-[#081736] transition-all cursor-pointer">
+              <Icon name="chart" class="w-4 h-4" />
+              <span>Overview & System</span>
             </button>
-            <button type="button" data-tab="create-blog" class="tab-btn px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
-              ✍️ Add New Blog Article
+            <button type="button" data-tab="create-blog" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
+              <Icon name="edit" class="w-4 h-4" />
+              <span>Add New Blog Article</span>
             </button>
-            <button type="button" data-tab="manage-blogs" class="tab-btn px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
-              📝 Published Articles ({posts.length})
+            <button type="button" data-tab="manage-blogs" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
+              <Icon name="file-text" class="w-4 h-4" />
+              <span>Published Articles ({posts.length})</span>
             </button>
-            <button type="button" data-tab="services-guide" class="tab-btn px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
-              🛠️ Services & Offerings ({SERVICES.length})
+            <button type="button" data-tab="services-guide" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
+              <Icon name="wrench" class="w-4 h-4" />
+              <span>Services & Offerings ({SERVICES.length})</span>
             </button>
-            <button type="button" data-tab="contacts" class="tab-btn px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
-              📞 WhatsApp Channels
+            <button type="button" data-tab="contacts" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
+              <Icon name="phone" class="w-4 h-4" />
+              <span>WhatsApp Channels</span>
             </button>
           </div>
 
@@ -264,17 +270,17 @@ const posts = getAllPosts({ includeScheduled: true });
               <h2 class="text-xl font-black text-white mb-3">Quick Navigation & Operations</h2>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <button type="button" onclick="document.querySelector('[data-tab=create-blog]').click()" class="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-left cursor-pointer transition-all">
-                  <span class="text-2xl block mb-2">✍️</span>
+                  <Icon name="edit" class="w-6 h-6 text-amber-400 mb-2" />
                   <span class="text-sm font-bold text-white block">Create New Article</span>
                   <span class="text-xs text-slate-400">Write and publish directly to the live blog</span>
                 </button>
                 <a href="/sitemap.xml" target="_blank" class="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-left transition-all">
-                  <span class="text-2xl block mb-2">🗺️</span>
+                  <Icon name="map" class="w-6 h-6 text-sky-400 mb-2" />
                   <span class="text-sm font-bold text-white block">View Live Sitemap.xml</span>
                   <span class="text-xs text-slate-400">Direct XML index for Google Search Console</span>
                 </a>
                 <a href="/services/" target="_blank" class="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/50 text-left transition-all">
-                  <span class="text-2xl block mb-2">🌐</span>
+                  <Icon name="globe" class="w-6 h-6 text-emerald-400 mb-2" />
                   <span class="text-sm font-bold text-white block">View Public Services</span>
                   <span class="text-xs text-slate-400">Review search filters and WhatsApp links</span>
                 </a>
@@ -424,9 +430,10 @@ const posts = getAllPosts({ includeScheduled: true });
                 <div class="pt-4 border-t border-slate-800 flex items-center justify-end gap-3">
                   <button
                     type="submit"
-                    class="px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-500 text-[#081736] font-black text-sm transition-all shadow-xl shadow-amber-500/20 active:scale-95 cursor-pointer"
+                    class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-500 text-[#081736] font-black text-sm transition-all shadow-xl shadow-amber-500/20 active:scale-95 cursor-pointer"
                   >
-                    🚀 Publish Article to Live Site
+                    <Icon name="rocket" class="w-4 h-4" />
+                    <span>Publish Article to Live Site</span>
                   </button>
                 </div>
               </form>
@@ -476,8 +483,9 @@ const posts = getAllPosts({ includeScheduled: true });
                               ● Published
                             </span>
                           ) : (
-                            <span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px] whitespace-nowrap">
-                              ⏳ Scheduled ({new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px] whitespace-nowrap">
+                              <Icon name="clock" class="w-3 h-3" />
+                              <span>Scheduled ({new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})</span>
                             </span>
                           )}
                         </td>
@@ -552,9 +560,10 @@ const posts = getAllPosts({ includeScheduled: true });
                         href={`https://wa.me/94778091278?text=${encodeURIComponent(s.whatsappMessage)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="w-full block text-center py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30"
+                        class="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30"
                       >
-                        💬 Test WhatsApp Trigger
+                        <Icon name="chat" class="w-3.5 h-3.5" />
+                        <span>Test WhatsApp Trigger</span>
                       </a>
                     </div>
                   </div>
@@ -585,8 +594,8 @@ const posts = getAllPosts({ includeScheduled: true });
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Sri Lanka -->
                 <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-2xl">🇱🇰</span>
+                  <div class="flex items-center gap-2.5">
+                    <Icon name="lk" class="w-6 h-4" />
                     <div>
                       <h3 class="text-base font-bold text-white">Sri Lanka Headquarters</h3>
                       <p class="text-xs text-slate-400">Serving South Asia & Global</p>
@@ -603,14 +612,15 @@ const posts = getAllPosts({ includeScheduled: true });
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs"
                   >
-                    <span>💬 Test Sri Lanka WhatsApp</span>
+                    <Icon name="chat" class="w-3.5 h-3.5" />
+                    <span>Test Sri Lanka WhatsApp</span>
                   </a>
                 </div>
 
                 <!-- Dubai -->
                 <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-2xl">🇦🇪</span>
+                  <div class="flex items-center gap-2.5">
+                    <Icon name="uae" class="w-6 h-4" />
                     <div>
                       <h3 class="text-base font-bold text-white">Dubai / UAE Office</h3>
                       <p class="text-xs text-slate-400">Serving UAE, GCC & Middle East</p>
@@ -627,7 +637,8 @@ const posts = getAllPosts({ includeScheduled: true });
                     rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs"
                   >
-                    <span>💬 Test Dubai WhatsApp</span>
+                    <Icon name="chat" class="w-3.5 h-3.5" />
+                    <span>Test Dubai WhatsApp</span>
                   </a>
                 </div>
               </div>

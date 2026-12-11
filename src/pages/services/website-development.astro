@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
+import Icon from '../../components/Icon.astro';
 import { getServiceBySlug, SERVICES } from '../../config/services';
 import { getServiceSchema, getFAQSchema } from '../../lib/seo/schema';
 
@@ -37,7 +38,8 @@ const breadcrumbs = [
     <!-- Hero Header -->
     <header class="max-w-4xl mx-auto text-center my-10 md:my-16">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-widest mb-6">
-        ⭐ Primary Agency Specialization
+        <Icon name="star" class="w-3.5 h-3.5" />
+        <span>Primary Agency Specialization</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
@@ -76,15 +78,17 @@ const breadcrumbs = [
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
         <a
           href="/website-development-dubai/"
-          class="px-4 py-2 rounded-xl bg-[#081736] border border-amber-500/30 hover:border-amber-400 text-amber-300 hover:text-amber-200 whitespace-nowrap transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#081736] border border-amber-500/30 hover:border-amber-400 text-amber-300 hover:text-amber-200 whitespace-nowrap transition-colors"
         >
-          🇦🇪 Website Development in Dubai, UAE →
+          <Icon name="uae" class="w-4 h-3" />
+          <span>Website Development in Dubai, UAE →</span>
         </a>
         <a
           href="/website-development-sri-lanka/"
-          class="px-4 py-2 rounded-xl bg-[#081736] border border-emerald-500/30 hover:border-emerald-400 text-emerald-300 hover:text-emerald-200 whitespace-nowrap transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#081736] border border-emerald-500/30 hover:border-emerald-400 text-emerald-300 hover:text-emerald-200 whitespace-nowrap transition-colors"
         >
-          🇱🇰 Website Development in Sri Lanka →
+          <Icon name="lk" class="w-4 h-3" />
+          <span>Website Development in Sri Lanka →</span>
         </a>
       </div>
     </header>
@@ -160,8 +164,8 @@ const breadcrumbs = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {service.benefits.map((b) => (
           <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center font-bold text-lg flex-shrink-0 mt-1">
-              ✓
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+              <Icon name="check" class="w-5 h-5" />
             </div>
             <div>
               <h3 class="text-lg font-bold text-white mb-1">{b.title}</h3>

@@ -1,6 +1,7 @@
 ---
 import type { ServiceDefinition } from '../config/services';
 import WhatsAppButton from './WhatsAppButton.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   service: ServiceDefinition;
@@ -22,7 +23,8 @@ const isPrimary = service.isPrimary;
   {isPrimary && (
     <div class="absolute -top-3.5 right-8">
       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-amber-500 text-[#081736] shadow-md">
-        ⭐ High Demand Core Specialization
+        <Icon name="star" class="w-3 h-3" />
+        <span>High Demand Core Specialization</span>
       </span>
     </div>
   )}
