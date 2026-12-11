@@ -284,6 +284,7 @@ export function getServiceSchema(service: {
   slug: string;
   url?: string;
   areaServed?: Array<{ '@type': string; name: string }>;
+  offers?: { priceCurrency: string; lowPrice: string; offerCount?: string };
 }) {
   const serviceUrl = service.url || `${SITE_CONFIG.url}/services/${service.slug}/`;
   return {
@@ -292,6 +293,17 @@ export function getServiceSchema(service: {
     '@id': `${serviceUrl}#service`,
     name: service.title,
     serviceType: service.title,
+    ...(service.offers
+      ? {
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: service.offers.priceCurrency,
+            lowPrice: service.offers.lowPrice,
+            ...(service.offers.offerCount ? { offerCount: service.offers.offerCount } : {}),
+            availability: 'https://schema.org/InStock'
+          }
+        }
+      : {}),
     provider: {
       '@type': 'Organization',
       '@id': `${SITE_CONFIG.url}/#organization`,

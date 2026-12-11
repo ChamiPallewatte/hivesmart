@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CTA from '../components/CTA.astro';
+import PricingTiers from '../components/PricingTiers.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getServiceBySlug } from '../config/services';
@@ -37,7 +38,7 @@ const dubaiFaqs = [
   {
     question: 'How much does website development in Dubai cost?',
     answer:
-      'Custom business website development in Dubai depends on scope, pages, bilingual English/Arabic needs, and integrations. We offer transparent milestone pricing tailored for UAE startups and established enterprises—message our Dubai team on WhatsApp (+971 54 771 5370) for a tailored quote.'
+      'Website development in Dubai starts from 500 AED for a fast, mobile-ready Starter Business Website under our First 10 Customers offer, 1,200 AED for Growth WordPress/Corporate sites, and 2,200 AED for UAE Ecommerce stores. Message our Dubai team on WhatsApp (+971 54 771 5370) for a tailored quote.'
   },
   {
     question: 'Do you build bilingual English and Arabic websites for UAE businesses?',
@@ -63,6 +64,11 @@ const schemas = [
       'Professional website development company in Dubai, UAE building custom business websites, WordPress platforms, and ecommerce stores engineered for Google SEO and WhatsApp lead generation.',
     slug: 'website-development',
     url: `${SITE_CONFIG.url}/website-development-dubai/`,
+    offers: {
+      priceCurrency: 'AED',
+      lowPrice: '500',
+      offerCount: '3'
+    },
     areaServed: [
       { '@type': 'City', name: 'Dubai' },
       { '@type': 'City', name: 'Abu Dhabi' },
@@ -192,6 +198,8 @@ const breadcrumbs = [
     </section>
 
     <!-- FAQs -->
+    <PricingTiers defaultRegion="dubai" showSwitcher={false} />
+
     <section class="py-14 max-w-4xl mx-auto">
       <div class="text-center mb-10">
         <span class="text-xs font-black uppercase tracking-widest text-amber-400">Dubai Web Design FAQ</span>

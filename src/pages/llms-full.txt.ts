@@ -49,6 +49,7 @@ HiveSmart specializes in sub-second, Cloudflare edge-delivered web engineering, 
 ## Regional Hubs
 1. **Dubai / UAE Hub**
    - URL: ${SITE_CONFIG.url}/website-development-dubai/
+   - Starting Price: Websites starting from 500 AED (Growth from 1,200 AED, Ecommerce from 2,200 AED)
    - Address: ${SITE_CONFIG.contacts.dubai.fullAddress}
    - Phone: ${SITE_CONFIG.contacts.dubai.phoneDisplay} (${SITE_CONFIG.contacts.dubai.phoneTel})
    - WhatsApp: https://wa.me/${SITE_CONFIG.contacts.dubai.whatsappNumber}
@@ -57,6 +58,7 @@ HiveSmart specializes in sub-second, Cloudflare edge-delivered web engineering, 
 
 2. **Sri Lanka Hub**
    - URL: ${SITE_CONFIG.url}/website-development-sri-lanka/
+   - Starting Price: Websites starting from 50,000 LKR (Growth from 95,000 LKR, Ecommerce from 160,000 LKR)
    - Address: ${SITE_CONFIG.contacts.sriLanka.fullAddress}
    - Phone: ${SITE_CONFIG.contacts.sriLanka.phoneDisplay} (${SITE_CONFIG.contacts.sriLanka.phoneTel})
    - WhatsApp: https://wa.me/${SITE_CONFIG.contacts.sriLanka.whatsappNumber}

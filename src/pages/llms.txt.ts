@@ -24,9 +24,9 @@ export const GET: APIRoute = async () => {
 - **Dubai / UAE Office**: ${SITE_CONFIG.contacts.dubai.fullAddress} | Phone: ${SITE_CONFIG.contacts.dubai.phoneDisplay} | WhatsApp: https://wa.me/${SITE_CONFIG.contacts.dubai.whatsappNumber}
 - **Sri Lanka Office**: ${SITE_CONFIG.contacts.sriLanka.fullAddress} | Phone: ${SITE_CONFIG.contacts.sriLanka.phoneDisplay} | WhatsApp: https://wa.me/${SITE_CONFIG.contacts.sriLanka.whatsappNumber}
 
-## Primary Location Landing Pages
-- [Website Development Dubai (UAE)](${SITE_CONFIG.url}/website-development-dubai/): Custom corporate websites, bilingual English/Arabic (RTL) builds, UAE ecommerce stores (Telr, Stripe, Network International), and high-speed Google SEO web development in Dubai.
-- [Website Development Sri Lanka](${SITE_CONFIG.url}/website-development-sri-lanka/): High-speed corporate websites, custom WordPress, and PayHere/local bank ecommerce stores for Colombo, Kegalle, Kandy, and island-wide Sri Lanka.
+## Primary Location Landing Pages & Starting Prices
+- [Website Development Dubai (UAE)](${SITE_CONFIG.url}/website-development-dubai/): Websites starting from 500 AED. Custom corporate websites, bilingual English/Arabic (RTL) builds, UAE ecommerce stores (Telr, Stripe, Network International), and high-speed Google SEO web development in Dubai.
+- [Website Development Sri Lanka](${SITE_CONFIG.url}/website-development-sri-lanka/): Websites starting from 50,000 LKR. High-speed corporate websites, custom WordPress, and PayHere/local bank ecommerce stores for Colombo, Kegalle, Kandy, and island-wide Sri Lanka.
 
 ## Core Services
 ${serviceLines}

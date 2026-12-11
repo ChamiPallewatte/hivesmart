@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CTA from '../components/CTA.astro';
+import PricingTiers from '../components/PricingTiers.astro';
 import Icon from '../components/Icon.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getServiceBySlug } from '../config/services';
@@ -37,7 +38,7 @@ const slFaqs = [
   {
     question: 'How much does website development in Sri Lanka cost?',
     answer:
-      'Our Sri Lanka website development packages scale transparently from high-speed corporate websites to full ecommerce stores and custom web applications. Contact our Sri Lanka team on WhatsApp (+94 77 809 1278) for a clear breakdown matched to your goals.'
+      'Website development in Sri Lanka starts from 50,000 LKR for a fast, mobile-ready Starter Business Website under our First 10 Customers offer, 95,000 LKR for Growth WordPress/Corporate websites, and 160,000 LKR for PayHere-integrated Sri Lanka Ecommerce stores. Contact us on WhatsApp (+94 77 809 1278) to get started.'
   },
   {
     question: 'Do you support Sri Lankan payment gateways like PayHere and local banks?',
@@ -63,6 +64,11 @@ const schemas = [
       'Leading website development company in Sri Lanka building fast, SEO-friendly business websites, WordPress platforms, and PayHere ecommerce stores.',
     slug: 'website-development',
     url: `${SITE_CONFIG.url}/website-development-sri-lanka/`,
+    offers: {
+      priceCurrency: 'LKR',
+      lowPrice: '50000',
+      offerCount: '3'
+    },
     areaServed: [
       { '@type': 'City', name: 'Colombo' },
       { '@type': 'City', name: 'Kegalle' },
@@ -192,6 +198,8 @@ const breadcrumbs = [
     </section>
 
     <!-- FAQs -->
+    <PricingTiers defaultRegion="sri-lanka" showSwitcher={false} />
+
     <section class="py-14 max-w-4xl mx-auto">
       <div class="text-center mb-10">
         <span class="text-xs font-black uppercase tracking-widest text-amber-400">Sri Lanka Web Design FAQ</span>
