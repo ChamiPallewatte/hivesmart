@@ -76,9 +76,11 @@ const meta = buildMetadata({
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
-<!-- DNS Prefetch & Preconnect for Edge Speed -->
+<!-- DNS Prefetch, Sitemap & AI Discovery Links -->
 <link rel="preconnect" href="https://wa.me" />
 <link rel="dns-prefetch" href="https://wa.me" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href={`${SITE_CONFIG.url}/sitemap.xml`} />
+<link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href={`${SITE_CONFIG.url}/llms.txt`} />
 
 <!-- Structured Data (JSON-LD) -->
 {structuredData && (

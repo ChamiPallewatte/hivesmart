@@ -4,10 +4,12 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import CTA from '../../components/CTA.astro';
 import { getAllPosts } from '../../lib/database/initial-posts';
+import { getBlogCollectionSchema } from '../../lib/seo/schema';
 
 export const prerender = false;
 
 const posts = getAllPosts();
+const blogSchema = getBlogCollectionSchema(posts);
 const featuredPost = posts[0];
 const remainingPosts = posts.slice(1);
 
@@ -20,6 +22,8 @@ const breadcrumbs = [
 <BaseLayout
   title="Digital Growth & Engineering Blog | HiveSmart Agency"
   description="Expert articles and technical guides on website development, ATS resume design, mobile app architecture, and conversion optimization in Sri Lanka and Dubai."
+  pageType="CollectionPage"
+  structuredData={blogSchema}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs items={breadcrumbs} />

@@ -5,6 +5,9 @@ import SearchBar from '../../components/SearchBar.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
 import { SERVICES } from '../../config/services';
+import { getServicesItemListSchema } from '../../lib/seo/schema';
+
+const servicesSchema = getServicesItemListSchema();
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -15,6 +18,8 @@ const breadcrumbs = [
 <BaseLayout
   title="Digital Services | Web Development, ATS CV Design & Mobile Apps"
   description="Explore HiveSmart's conversion-driven digital capabilities: High-performance Website Development, ATS-compliant CV Design, and iOS/Android Mobile Applications."
+  pageType="CollectionPage"
+  structuredData={servicesSchema}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs items={breadcrumbs} />

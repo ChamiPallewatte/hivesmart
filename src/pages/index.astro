@@ -6,10 +6,36 @@ import BlogCard from '../components/BlogCard.astro';
 import CTA from '../components/CTA.astro';
 import { SERVICES } from '../config/services';
 import { getAllPosts } from '../lib/database/initial-posts';
+import { getFAQSchema } from '../lib/seo/schema';
 
 export const prerender = false;
 
 const recentPosts = getAllPosts().slice(0, 3);
+
+const homeFaqs = [
+  {
+    question: 'Does HiveSmart provide website development in both Dubai and Sri Lanka?',
+    answer:
+      'Yes. HiveSmart operates dedicated engineering and consulting hubs in Al Rigga, Deira, Dubai (UAE, +971 54 771 5370) and Kegalle, Sri Lanka (+94 77 809 1278), delivering custom websites, WordPress platforms, and ecommerce stores across the UAE and Sri Lanka.'
+  },
+  {
+    question: 'What types of websites does HiveSmart build?',
+    answer:
+      'We build custom corporate business websites, high-speed WordPress websites, UAE & Sri Lanka ecommerce stores (Stripe, Telr, Network International, PayHere), conversion-focused landing pages, and full website redesigns optimized for Core Web Vitals and Google SEO.'
+  },
+  {
+    question: 'How fast do HiveSmart websites load and why does it matter for SEO?',
+    answer:
+      'Our sites are built on clean, zero-bloat architectures (Astro, TypeScript, custom WordPress) deployed on Cloudflare’s 300+ global edge nodes, consistently achieving sub-second load times and 95+ Google Lighthouse scores for higher Google rankings and WhatsApp conversions.'
+  },
+  {
+    question: 'How can I request a quote or start a website development project?',
+    answer:
+      'You can message our Dubai team directly on WhatsApp (+971 54 771 5370) or our Sri Lanka team (+94 77 809 1278) with zero contact-form friction.'
+  }
+];
+
+const homeSchema = getFAQSchema(homeFaqs);
 
 // Tech Stack Showcase
 const techStack = [
@@ -65,6 +91,7 @@ const processSteps = [
     'ecommerce website dubai',
     'wordpress development sri lanka'
   ]}
+  structuredData={homeSchema}
 >
   <!-- 1. Hero Section with Prominent Spotlight Live Search Bar -->
   <Hero />
@@ -258,6 +285,28 @@ const processSteps = [
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {recentPosts.map((post) => (
           <BlogCard post={post} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6b. Quick Answers / FAQ Section (Optimized for Google & AI Search) -->
+  <section class="py-20 bg-[#050e22] border-t border-slate-800/80" id="faq">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">
+          Direct Answers
+        </span>
+        <h2 class="text-3xl font-black text-white mt-2 tracking-tight">
+          Website Development in Dubai &amp; Sri Lanka: FAQ
+        </h2>
+      </div>
+      <div class="space-y-4">
+        {homeFaqs.map((faq) => (
+          <div class="p-6 rounded-2xl bg-[#081736] border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2">{faq.question}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed font-normal">{faq.answer}</p>
+          </div>
         ))}
       </div>
     </div>

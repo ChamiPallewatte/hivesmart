@@ -16,6 +16,8 @@ const absoluteImage = post.featuredImage.startsWith('http')
   ? post.featuredImage
   : `${SITE_CONFIG.url}${post.featuredImage}`;
 
+const wordCount = post.content.trim().split(/\s+/).filter(Boolean).length;
+
 const articleSchema = getArticleSchema({
   title: post.title,
   description: post.description,
@@ -23,7 +25,10 @@ const articleSchema = getArticleSchema({
   publishedAt: post.publishedAt,
   updatedAt: post.updatedAt,
   author: post.author,
-  image: absoluteImage
+  image: absoluteImage,
+  wordCount,
+  articleSection: post.category.name,
+  keywords: post.tags
 });
 
 const breadcrumbs = [

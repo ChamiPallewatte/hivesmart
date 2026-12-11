@@ -1,9 +1,11 @@
 /**
  * Structured Data (JSON-LD) Generator
- * Full compliance with Google Search Central schema specifications.
+ * Full compliance with Google Search Central, Speakable, and AI Answer Engine (GEO) specifications.
  */
 
 import { SITE_CONFIG } from '../../config/site';
+import { SERVICES } from '../../config/services';
+import type { StaticBlogPost } from '../database/initial-posts';
 
 export function getOrganizationSchema() {
   return {
@@ -12,9 +14,36 @@ export function getOrganizationSchema() {
     '@id': `${SITE_CONFIG.url}/#organization`,
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
+    alternateName: ['HiveSmart Digital Solutions', 'Hive smart'],
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/images/logo-icon.png`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.url}/images/logo-icon.png`,
+      width: 512,
+      height: 512,
+      caption: `${SITE_CONFIG.name} Official Logo`
+    },
+    image: `${SITE_CONFIG.url}/images/logo-full.png`,
     description: SITE_CONFIG.description,
+    areaServed: [
+      { '@type': 'City', name: 'Dubai' },
+      { '@type': 'City', name: 'Abu Dhabi' },
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'City', name: 'Colombo' },
+      { '@type': 'City', name: 'Kegalle' },
+      { '@type': 'Country', name: 'Sri Lanka' },
+      { '@type': 'Country', name: 'Worldwide' }
+    ],
+    knowsAbout: [
+      'Website Development Dubai',
+      'Website Development Sri Lanka',
+      'Custom Website Development',
+      'WordPress Website Development',
+      'Ecommerce Website Development',
+      'Technical SEO & Core Web Vitals',
+      'ATS-Friendly CV Design',
+      'Mobile Application Development (iOS, Android, Flutter)'
+    ],
     sameAs: [
       SITE_CONFIG.social.github,
       SITE_CONFIG.social.linkedin,
@@ -35,7 +64,45 @@ export function getOrganizationSchema() {
         areaServed: ['AE', 'GCC'],
         availableLanguage: ['en', 'ar']
       }
-    ]
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'HiveSmart Digital Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Website Development Dubai',
+            url: `${SITE_CONFIG.url}/website-development-dubai/`
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Website Development Sri Lanka',
+            url: `${SITE_CONFIG.url}/website-development-sri-lanka/`
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'ATS-Friendly CV Design',
+            url: `${SITE_CONFIG.url}/services/cv-design/`
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Mobile App Development',
+            url: `${SITE_CONFIG.url}/services/mobile-app-development/`
+          }
+        }
+      ]
+    }
   };
 }
 
@@ -46,6 +113,7 @@ export function getWebSiteSchema() {
     '@id': `${SITE_CONFIG.url}/#website`,
     url: SITE_CONFIG.url,
     name: SITE_CONFIG.name,
+    inLanguage: 'en',
     description: SITE_CONFIG.tagline,
     publisher: {
       '@id': `${SITE_CONFIG.url}/#organization`
@@ -54,9 +122,36 @@ export function getWebSiteSchema() {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${SITE_CONFIG.url}/services?q={search_term_string}`
+        urlTemplate: `${SITE_CONFIG.url}/services/?q={search_term_string}`
       },
       'query-input': 'required name=search_term_string'
+    }
+  };
+}
+
+export function getWebPageSchema(options: {
+  url: string;
+  title: string;
+  description: string;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': options.pageType || 'WebPage',
+    '@id': `${options.url}#webpage`,
+    url: options.url,
+    name: options.title,
+    description: options.description,
+    inLanguage: 'en',
+    isPartOf: {
+      '@id': `${SITE_CONFIG.url}/#website`
+    },
+    about: {
+      '@id': `${SITE_CONFIG.url}/#organization`
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'header p']
     }
   };
 }
@@ -72,6 +167,16 @@ export function getLocalBusinessSchema() {
       image: `${SITE_CONFIG.url}/images/logo-full.png`,
       telephone: SITE_CONFIG.contacts.sriLanka.phoneTel,
       priceRange: '$$',
+      currenciesAccepted: 'LKR, USD',
+      hasMap: SITE_CONFIG.contacts.sriLanka.googleMapsUrl,
+      parentOrganization: {
+        '@id': `${SITE_CONFIG.url}/#organization`
+      },
+      sameAs: [
+        SITE_CONFIG.social.github,
+        SITE_CONFIG.social.linkedin,
+        SITE_CONFIG.social.facebook
+      ],
       areaServed: [
         { '@type': 'City', name: 'Colombo' },
         { '@type': 'City', name: 'Kegalle' },
@@ -89,6 +194,7 @@ export function getLocalBusinessSchema() {
         '@type': 'PostalAddress',
         streetAddress: SITE_CONFIG.contacts.sriLanka.city,
         addressLocality: SITE_CONFIG.contacts.sriLanka.city,
+        addressRegion: 'Sabaragamuwa',
         addressCountry: 'LK'
       },
       geo: {
@@ -119,6 +225,16 @@ export function getLocalBusinessSchema() {
       image: `${SITE_CONFIG.url}/images/logo-full.png`,
       telephone: SITE_CONFIG.contacts.dubai.phoneTel,
       priceRange: '$$$',
+      currenciesAccepted: 'AED, USD',
+      hasMap: SITE_CONFIG.contacts.dubai.googleMapsUrl,
+      parentOrganization: {
+        '@id': `${SITE_CONFIG.url}/#organization`
+      },
+      sameAs: [
+        SITE_CONFIG.social.github,
+        SITE_CONFIG.social.linkedin,
+        SITE_CONFIG.social.facebook
+      ],
       areaServed: [
         { '@type': 'City', name: 'Dubai' },
         { '@type': 'City', name: 'Abu Dhabi' },
@@ -169,9 +285,11 @@ export function getServiceSchema(service: {
   url?: string;
   areaServed?: Array<{ '@type': string; name: string }>;
 }) {
+  const serviceUrl = service.url || `${SITE_CONFIG.url}/services/${service.slug}/`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${serviceUrl}#service`,
     name: service.title,
     serviceType: service.title,
     provider: {
@@ -186,8 +304,67 @@ export function getServiceSchema(service: {
       { '@type': 'Country', name: 'Sri Lanka' },
       { '@type': 'Country', name: 'Worldwide' }
     ],
-    url: service.url || `${SITE_CONFIG.url}/services/${service.slug}/`,
+    availableChannel: [
+      {
+        '@type': 'ServiceChannel',
+        serviceUrl: `https://wa.me/${SITE_CONFIG.contacts.dubai.whatsappNumber}`,
+        servicePhone: {
+          '@type': 'ContactPoint',
+          telephone: SITE_CONFIG.contacts.dubai.phoneTel,
+          areaServed: 'AE'
+        }
+      },
+      {
+        '@type': 'ServiceChannel',
+        serviceUrl: `https://wa.me/${SITE_CONFIG.contacts.sriLanka.whatsappNumber}`,
+        servicePhone: {
+          '@type': 'ContactPoint',
+          telephone: SITE_CONFIG.contacts.sriLanka.phoneTel,
+          areaServed: 'LK'
+        }
+      }
+    ],
+    url: serviceUrl,
     description: service.description
+  };
+}
+
+export function getServicesItemListSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'HiveSmart Core Digital Services',
+    itemListElement: SERVICES.map((service, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: service.title,
+      url: `${SITE_CONFIG.url}/services/${service.slug}/`,
+      description: service.shortDescription
+    }))
+  };
+}
+
+export function getBlogCollectionSchema(posts: StaticBlogPost[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE_CONFIG.url}/blog/#blog`,
+    name: `${SITE_CONFIG.name} Digital Growth & Engineering Blog`,
+    url: `${SITE_CONFIG.url}/blog/`,
+    inLanguage: 'en',
+    publisher: {
+      '@id': `${SITE_CONFIG.url}/#organization`
+    },
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
+      datePublished: post.publishedAt,
+      author: {
+        '@type': 'Person',
+        name: post.author
+      }
+    }))
   };
 }
 
@@ -214,23 +391,37 @@ export function getArticleSchema(article: {
   updatedAt?: string;
   author: string;
   image?: string;
+  wordCount?: number;
+  articleSection?: string;
+  keywords?: string[];
 }) {
+  const articleUrl = `${SITE_CONFIG.url}/blog/${article.slug}/`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${articleUrl}#article`,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${SITE_CONFIG.url}/blog/${article.slug}/`
+      '@id': articleUrl
     },
+    isPartOf: {
+      '@id': `${SITE_CONFIG.url}/#website`
+    },
+    inLanguage: 'en',
     headline: article.title,
     description: article.description,
-    image: article.image || `${SITE_CONFIG.url}/favicon.svg`,
+    image: article.image || `${SITE_CONFIG.url}/images/logo-full.png`,
+    ...(article.wordCount ? { wordCount: article.wordCount } : {}),
+    ...(article.articleSection ? { articleSection: article.articleSection } : {}),
+    ...(article.keywords?.length ? { keywords: article.keywords.join(', ') } : {}),
     author: {
       '@type': 'Person',
-      name: article.author
+      name: article.author,
+      url: `${SITE_CONFIG.url}/about/`
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.name,
       logo: {
         '@type': 'ImageObject',
@@ -254,4 +445,3 @@ export function getBreadcrumbSchema(items: { name: string; url: string }[]) {
     }))
   };
 }
-

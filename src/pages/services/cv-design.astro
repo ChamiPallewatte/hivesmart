@@ -4,16 +4,19 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
 import { getServiceBySlug, SERVICES } from '../../config/services';
-import { getServiceSchema } from '../../lib/seo/schema';
+import { getServiceSchema, getFAQSchema } from '../../lib/seo/schema';
 
 const service = getServiceBySlug('cv-design')!;
 const relatedServices = SERVICES.filter((s) => s.slug !== 'cv-design');
 
-const serviceSchema = getServiceSchema({
-  title: service.title,
-  description: service.shortDescription,
-  slug: service.slug
-});
+const serviceSchema = [
+  getServiceSchema({
+    title: service.title,
+    description: service.shortDescription,
+    slug: service.slug
+  }),
+  getFAQSchema(service.faqs)
+];
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
