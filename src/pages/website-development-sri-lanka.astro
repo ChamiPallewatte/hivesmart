@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import CTA from '../components/CTA.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getServiceBySlug } from '../config/services';
+import { getServiceSchema, getFAQSchema } from '../lib/seo/schema';
+
+const webService = getServiceBySlug('website-development')!;
+
+const slSolutions = [
+  {
+    title: 'Corporate & Business Websites Sri Lanka',
+    desc: 'Modern, credible company websites for enterprises, exporters, tourism operators, and SMEs across Colombo, Kegalle, Kandy, and Galle.',
+    points: ['Built for Google Sri Lanka organic rankings', 'Instant WhatsApp inquiry buttons', 'Fast loading even on mobile 4G networks']
+  },
+  {
+    title: 'Sri Lanka Ecommerce & Online Shops',
+    desc: 'Sell across Sri Lanka and internationally with secure LKR & USD checkout, inventory management, and automated WhatsApp order alerts.',
+    points: ['PayHere, Commercial Bank, Sampath & Stripe', 'Cash-on-Delivery (COD) & card workflows', 'Mobile-first shopping cart UX']
+  },
+  {
+    title: 'Custom WordPress & Web Applications',
+    desc: 'High-speed custom WordPress websites, booking portals, and modern Astro web platforms without sluggish plugins or security risks.',
+    points: ['Custom theme engineering', 'Automated backups & Cloudflare CDN', 'Full ownership of code & hosting']
+  },
+  {
+    title: 'Website Redesign & Speed Optimization',
+    desc: 'Upgrade slow or outdated business websites into modern, Google Core Web Vitals compliant platforms that convert visitors into leads.',
+    points: ['SEO-safe 301 redirect migration', '95+ Google Lighthouse speed scores', 'Clean responsive mobile experience']
+  }
+];
+
+const slFaqs = [
+  {
+    question: 'How much does website development in Sri Lanka cost?',
+    answer:
+      'Our Sri Lanka website development packages scale transparently from high-speed corporate websites to full ecommerce stores and custom web applications. Contact our Sri Lanka team on WhatsApp (+94 77 809 1278) for a clear breakdown matched to your goals.'
+  },
+  {
+    question: 'Do you support Sri Lankan payment gateways like PayHere and local banks?',
+    answer:
+      'Yes. We integrate PayHere, WebXPay, Commercial Bank, Sampath Vishwa, and international Stripe gateways with LKR and multi-currency support for Sri Lankan ecommerce businesses.'
+  },
+  {
+    question: 'Can you build websites for businesses in Colombo, Kegalle, Kandy, and island-wide?',
+    answer:
+      'Yes. While our Sri Lanka engineering hub operates out of Kegalle, we work seamlessly with clients across Colombo, Kandy, Galle, Negombo, and globally via direct WhatsApp and video consultations.'
+  },
+  {
+    question: 'Will my website be optimized to rank on Google Sri Lanka?',
+    answer:
+      'Every website we build includes technical SEO from day one: semantic HTML headings, localized meta tags, JSON-LD LocalBusiness and Service schemas, XML sitemaps, and sub-second Cloudflare edge speed.'
+  }
+];
+
+const schemas = [
+  getServiceSchema({
+    title: 'Website Development Sri Lanka',
+    description:
+      'Leading website development company in Sri Lanka building fast, SEO-friendly business websites, WordPress platforms, and PayHere ecommerce stores.',
+    slug: 'website-development',
+    url: `${SITE_CONFIG.url}/website-development-sri-lanka/`,
+    areaServed: [
+      { '@type': 'City', name: 'Colombo' },
+      { '@type': 'City', name: 'Kegalle' },
+      { '@type': 'City', name: 'Kandy' },
+      { '@type': 'Country', name: 'Sri Lanka' }
+    ]
+  }),
+  getFAQSchema(slFaqs)
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Website Development', url: '/services/website-development/' },
+  { name: 'Website Development Sri Lanka', url: '/website-development-sri-lanka/' }
+];
+---
+
+<BaseLayout
+  title="Website Development Sri Lanka | Custom Web Design & Ecommerce Agency"
+  description="Premier website development in Sri Lanka. HiveSmart builds fast, Google SEO-ready corporate websites, WordPress sites, and PayHere ecommerce stores. WhatsApp +94 77 809 1278."
+  keywords={[
+    'website development sri lanka',
+    'web development company sri lanka',
+    'web design sri lanka',
+    'website developer colombo',
+    'ecommerce website sri lanka',
+    'wordpress website development sri lanka',
+    'web development kegalle'
+  ]}
+  structuredData={schemas}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Hero -->
+    <header class="max-w-4xl mx-auto text-center my-10 md:my-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black uppercase tracking-widest mb-6">
+        🇱🇰 Sri Lanka Engineering Hub • Kegalle &amp; Island-Wide
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
+        Website Development in <span class="text-gradient-gold">Sri Lanka</span> Built for Speed &amp; Growth
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8 font-normal">
+        HiveSmart engineers high-performance business websites, custom WordPress builds, and PayHere-enabled ecommerce platforms for ambitious brands across Colombo, Kegalle, Kandy, and international markets.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <WhatsAppButton
+          location="lk"
+          serviceName="Website Development Sri Lanka"
+          customMessage="Hi HiveSmart Sri Lanka, I'm interested in Website Development services for my business."
+          label="WhatsApp Sri Lanka Team (+94 77 809 1278)"
+          variant="primary"
+          size="lg"
+          placement="sri_lanka_landing_hero"
+        />
+        <a
+          href={`tel:${SITE_CONFIG.contacts.sriLanka.phoneTel}`}
+          class="w-full sm:w-auto px-7 py-4 rounded-xl text-sm font-bold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
+        >
+          Call Sri Lanka Direct: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}
+        </a>
+      </div>
+    </header>
+
+    <!-- Sri Lanka Solutions Grid -->
+    <section class="py-14">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">Sri Lanka Web Engineering</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">
+          Website Development Services Across Sri Lanka
+        </h2>
+        <p class="text-slate-300 mt-2 text-sm leading-relaxed">
+          Engineered for rapid mobile loading, local Sri Lankan payment workflows, and sustained organic Google search visibility.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {slSolutions.map((item) => (
+          <div class="p-7 rounded-3xl bg-[#081736] border border-emerald-500/25 hover:border-amber-400 transition-all card-glow-hover">
+            <h3 class="text-xl font-black text-white mb-2">{item.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">{item.desc}</p>
+            <ul class="space-y-2">
+              {item.points.map((pt) => (
+                <li class="text-xs text-slate-200 flex items-center gap-2 font-medium">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Local Hub Info -->
+    <section class="py-12 px-6 sm:px-10 rounded-3xl bg-[#081736]/80 border border-emerald-500/25 my-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-black uppercase tracking-widest text-amber-400">Why HiveSmart Sri Lanka</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">
+            Enterprise-Grade Web Engineering With Direct Support
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Over 85% of Sri Lankan web traffic comes from smartphones. We build lean, zero-bloat websites deployed on Cloudflare’s Colombo-connected edge network so your customers browse effortlessly and message your sales team on WhatsApp in one tap.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-bold">
+            <a href="/services/website-development/" class="text-amber-400 hover:text-amber-300 underline underline-offset-4">
+              View Full Website Development Specs →
+            </a>
+            <a href="/website-development-dubai/" class="text-slate-300 hover:text-amber-300 underline underline-offset-4">
+              Explore Dubai / UAE Hub →
+            </a>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono text-slate-300 min-w-[260px]">
+          <p class="text-emerald-400 font-bold uppercase tracking-wider">Sri Lanka Office</p>
+          <p>{SITE_CONFIG.contacts.sriLanka.fullAddress}</p>
+          <p>Phone: {SITE_CONFIG.contacts.sriLanka.phoneDisplay}</p>
+          <p>Hours: {SITE_CONFIG.contacts.sriLanka.hours} (IST)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="py-14 max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">Sri Lanka Web Design FAQ</span>
+        <h2 class="text-3xl font-black text-white mt-1">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-4">
+        {slFaqs.map((faq) => (
+          <div class="p-6 rounded-2xl bg-[#081736] border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2">{faq.question}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <CTA
+      headline="Start Your Sri Lanka Website Project Today"
+      description="Chat directly with our Sri Lanka engineering team on WhatsApp (+94 77 809 1278) for a fast, transparent project consultation."
+      serviceName={webService.title}
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import CTA from '../components/CTA.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getServiceBySlug } from '../config/services';
+import { getServiceSchema, getFAQSchema } from '../lib/seo/schema';
+
+const webService = getServiceBySlug('website-development')!;
+
+const dubaiIndustries = [
+  {
+    title: 'Dubai Corporate & B2B Websites',
+    desc: 'Executive-grade websites for consulting firms, real estate brokerages, logistics companies, and trading enterprises across Business Bay, DIFC, Deira, and Dubai Marina.',
+    points: ['Bilingual English / Arabic (RTL) ready', 'Direct WhatsApp Business lead routing', 'Cloudflare UAE edge caching']
+  },
+  {
+    title: 'UAE Ecommerce & Online Stores',
+    desc: 'High-converting online shops tailored for UAE consumers with AED multi-currency support, fast checkout, and local courier integration.',
+    points: ['Telr, Stripe, Network International & Tabby', 'Instant WhatsApp order & cart recovery', 'Mobile-first sub-second product pages']
+  },
+  {
+    title: 'High-Converting Ad Landing Pages',
+    desc: 'Focused landing pages engineered for Google Ads, Instagram, and TikTok campaigns in Dubai to maximize lead ROI without wasted ad spend.',
+    points: ['95+ Core Web Vitals & Quality Score boost', 'GA4 conversion & WhatsApp click tracking', 'Clear trust signals & instant call CTAs']
+  },
+  {
+    title: 'Custom WordPress & Astro Platforms',
+    desc: 'Clean, plugin-free custom WordPress themes or Astro edge applications built for security, SEO rankings, and effortless content updates.',
+    points: ['Clean semantic HTML & JSON-LD schema', 'Zero bloated page-builder lag', 'Full source code & domain ownership']
+  }
+];
+
+const dubaiFaqs = [
+  {
+    question: 'How much does website development in Dubai cost?',
+    answer:
+      'Custom business website development in Dubai depends on scope, pages, bilingual English/Arabic needs, and integrations. We offer transparent milestone pricing tailored for UAE startups and established enterprises—message our Dubai team on WhatsApp (+971 54 771 5370) for a tailored quote.'
+  },
+  {
+    question: 'Do you build bilingual English and Arabic websites for UAE businesses?',
+    answer:
+      'Yes. We architect full bilingual English (LTR) and Arabic (RTL) websites with localized typography, SEO hreflang tags, and synchronized content management for businesses operating across Dubai, Abu Dhabi, and the GCC.'
+  },
+  {
+    question: 'Which UAE payment gateways can you integrate into an ecommerce website?',
+    answer:
+      'We integrate Stripe UAE, Telr, Network International, PayCaps, and Buy-Now-Pay-Later (BNPL) workflows alongside instant WhatsApp order confirmation for retail and service brands in Dubai.'
+  },
+  {
+    question: 'How fast will my Dubai website load for users in the UAE?',
+    answer:
+      'Our builds are deployed across Cloudflare’s global edge network including UAE data centers, delivering sub-second First Contentful Paint and 95+ Google PageSpeed scores on 4G/5G mobile connections.'
+  }
+];
+
+const schemas = [
+  getServiceSchema({
+    title: 'Website Development Dubai',
+    description:
+      'Professional website development company in Dubai, UAE building custom business websites, WordPress platforms, and ecommerce stores engineered for Google SEO and WhatsApp lead generation.',
+    slug: 'website-development',
+    url: `${SITE_CONFIG.url}/website-development-dubai/`,
+    areaServed: [
+      { '@type': 'City', name: 'Dubai' },
+      { '@type': 'City', name: 'Abu Dhabi' },
+      { '@type': 'City', name: 'Sharjah' },
+      { '@type': 'Country', name: 'United Arab Emirates' }
+    ]
+  }),
+  getFAQSchema(dubaiFaqs)
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Website Development', url: '/services/website-development/' },
+  { name: 'Website Development Dubai', url: '/website-development-dubai/' }
+];
+---
+
+<BaseLayout
+  title="Website Development Dubai | Custom Web Design & Ecommerce Agency UAE"
+  description="Looking for expert website development in Dubai? HiveSmart builds fast, SEO-ready business websites, WordPress sites, and UAE ecommerce stores. Call or WhatsApp +971 54 771 5370."
+  keywords={[
+    'website development dubai',
+    'web development company dubai',
+    'website design dubai',
+    'web development agency uae',
+    'ecommerce website development dubai',
+    'wordpress developer dubai',
+    'custom web design deira dubai'
+  ]}
+  structuredData={schemas}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Hero -->
+    <header class="max-w-4xl mx-auto text-center my-10 md:my-16">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase tracking-widest mb-6">
+        🇦🇪 Dubai &amp; UAE Operations • Al Rigga, Deira, Dubai
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
+        Website Development in <span class="text-gradient-gold">Dubai, UAE</span> Built for High-Value Leads
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8 font-normal">
+        HiveSmart helps Dubai businesses, startups, and enterprises stand out online with sub-second custom websites, UAE ecommerce stores, and technical SEO engineered to turn traffic into instant WhatsApp inquiries.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <WhatsAppButton
+          location="uae"
+          serviceName="Website Development Dubai"
+          customMessage="Hi HiveSmart Dubai, I'm looking for Website Development services in Dubai / UAE."
+          label="WhatsApp Dubai Team (+971 54 771 5370)"
+          variant="secondary"
+          size="lg"
+          placement="dubai_landing_hero"
+        />
+        <a
+          href={`tel:${SITE_CONFIG.contacts.dubai.phoneTel}`}
+          class="w-full sm:w-auto px-7 py-4 rounded-xl text-sm font-bold border border-slate-700 hover:border-amber-400 text-slate-100 hover:text-amber-300 transition-colors"
+        >
+          Call Dubai Direct: {SITE_CONFIG.contacts.dubai.phoneDisplay}
+        </a>
+      </div>
+    </header>
+
+    <!-- Dubai Solutions Grid -->
+    <section class="py-14">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">UAE Digital Engineering</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">
+          Website Development Services for Dubai Businesses
+        </h2>
+        <p class="text-slate-300 mt-2 text-sm leading-relaxed">
+          Engineered specifically for the competitive UAE market—combining sleek luxury aesthetics, Arabic/English support, and Google-first technical SEO.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {dubaiIndustries.map((item) => (
+          <div class="p-7 rounded-3xl bg-[#081736] border border-amber-500/25 hover:border-amber-400 transition-all card-glow-hover">
+            <h3 class="text-xl font-black text-white mb-2">{item.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">{item.desc}</p>
+            <ul class="space-y-2">
+              {item.points.map((pt) => (
+                <li class="text-xs text-slate-200 flex items-center gap-2 font-medium">
+                  <span class="text-amber-400 font-bold">✓</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Core Capabilities Summary -->
+    <section class="py-12 px-6 sm:px-10 rounded-3xl bg-[#081736]/80 border border-amber-500/25 my-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-black uppercase tracking-widest text-emerald-400">Why HiveSmart Dubai</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">
+            Built to Rank on Google &amp; Convert on Mobile
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Whether you operate in Deira, Downtown Dubai, Business Bay, JLT, or Abu Dhabi, your prospects search on mobile first. Every site we launch includes structured JSON-LD schema, clean semantic HTML, automated XML sitemaps, and Cloudflare edge delivery so your brand loads fast and ranks higher.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-bold">
+            <a href="/services/website-development/" class="text-amber-400 hover:text-amber-300 underline underline-offset-4">
+              View Full Website Development Specs →
+            </a>
+            <a href="/website-development-sri-lanka/" class="text-slate-300 hover:text-amber-300 underline underline-offset-4">
+              Explore Sri Lanka Hub →
+            </a>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2 text-xs font-mono text-slate-300 min-w-[260px]">
+          <p class="text-amber-400 font-bold uppercase tracking-wider">Dubai Office</p>
+          <p>{SITE_CONFIG.contacts.dubai.fullAddress}</p>
+          <p>Phone: {SITE_CONFIG.contacts.dubai.phoneDisplay}</p>
+          <p>Hours: {SITE_CONFIG.contacts.dubai.hours} (GST)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="py-14 max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-amber-400">Dubai Web Design FAQ</span>
+        <h2 class="text-3xl font-black text-white mt-1">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-4">
+        {dubaiFaqs.map((faq) => (
+          <div class="p-6 rounded-2xl bg-[#081736] border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2">{faq.question}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <CTA
+      headline="Launch Your Dubai Website With HiveSmart"
+      description="Speak directly with our UAE technical consultants on WhatsApp (+971 54 771 5370) to scope your business website or ecommerce platform."
+      serviceName={webService.title}
+    />
+  </div>
+</BaseLayout>

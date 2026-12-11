@@ -12,6 +12,7 @@ export interface ContactLocation {
   whatsappNumber: string; // international digits without + or spaces
   phoneTel: string;
   googleMapsUrl: string;
+  hours: string;
   badge: string;
 }
 
@@ -37,6 +38,7 @@ export const SITE_CONFIG = {
       whatsappNumber: '94778091278',
       phoneTel: '+94778091278',
       googleMapsUrl: 'https://maps.google.com/?q=Kegalle,+Sri+Lanka',
+      hours: 'Mon – Sat: 9:00 AM – 6:00 PM',
       badge: 'Sri Lanka Hub'
     } as ContactLocation,
     dubai: {
@@ -48,6 +50,7 @@ export const SITE_CONFIG = {
       whatsappNumber: '971547715370',
       phoneTel: '+971547715370',
       googleMapsUrl: 'https://maps.google.com/?q=Al+Rigga,+Dubai,+UAE',
+      hours: 'Mon – Sun: 9:00 AM – 8:00 PM',
       badge: 'Dubai / UAE Hub'
     } as ContactLocation
   },

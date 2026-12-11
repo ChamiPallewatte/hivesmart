@@ -13,7 +13,7 @@ export function getOrganizationSchema() {
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/favicon.svg`,
+    logo: `${SITE_CONFIG.url}/images/logo-icon.png`,
     description: SITE_CONFIG.description,
     sameAs: [
       SITE_CONFIG.social.github,
@@ -67,10 +67,24 @@ export function getLocalBusinessSchema() {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       '@id': `${SITE_CONFIG.url}/#local-lk`,
-      name: `${SITE_CONFIG.name} - Sri Lanka Office`,
-      url: SITE_CONFIG.url,
+      name: `${SITE_CONFIG.name} - Sri Lanka Website Development Office`,
+      url: `${SITE_CONFIG.url}/website-development-sri-lanka/`,
+      image: `${SITE_CONFIG.url}/images/logo-full.png`,
       telephone: SITE_CONFIG.contacts.sriLanka.phoneTel,
       priceRange: '$$',
+      areaServed: [
+        { '@type': 'City', name: 'Colombo' },
+        { '@type': 'City', name: 'Kegalle' },
+        { '@type': 'City', name: 'Kandy' },
+        { '@type': 'Country', name: 'Sri Lanka' }
+      ],
+      knowsAbout: [
+        'Website Development',
+        'Custom Web Development',
+        'WordPress Website Development',
+        'Ecommerce Website Development',
+        'SEO Optimization'
+      ],
       address: {
         '@type': 'PostalAddress',
         streetAddress: SITE_CONFIG.contacts.sriLanka.city,
@@ -100,10 +114,24 @@ export function getLocalBusinessSchema() {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       '@id': `${SITE_CONFIG.url}/#local-uae`,
-      name: `${SITE_CONFIG.name} - Dubai Office`,
-      url: SITE_CONFIG.url,
+      name: `${SITE_CONFIG.name} - Dubai Website Development Office`,
+      url: `${SITE_CONFIG.url}/website-development-dubai/`,
+      image: `${SITE_CONFIG.url}/images/logo-full.png`,
       telephone: SITE_CONFIG.contacts.dubai.phoneTel,
       priceRange: '$$$',
+      areaServed: [
+        { '@type': 'City', name: 'Dubai' },
+        { '@type': 'City', name: 'Abu Dhabi' },
+        { '@type': 'City', name: 'Sharjah' },
+        { '@type': 'Country', name: 'United Arab Emirates' }
+      ],
+      knowsAbout: [
+        'Website Development Dubai',
+        'Custom Web Design UAE',
+        'WordPress Development Dubai',
+        'Ecommerce Website Development UAE',
+        'Technical SEO'
+      ],
       address: {
         '@type': 'PostalAddress',
         streetAddress: SITE_CONFIG.contacts.dubai.fullAddress,
@@ -138,23 +166,43 @@ export function getServiceSchema(service: {
   title: string;
   description: string;
   slug: string;
+  url?: string;
+  areaServed?: Array<{ '@type': string; name: string }>;
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    name: service.title,
     serviceType: service.title,
     provider: {
       '@type': 'Organization',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url
     },
-    areaServed: [
-      { '@type': 'Country', name: 'Sri Lanka' },
+    areaServed: service.areaServed || [
+      { '@type': 'City', name: 'Dubai' },
       { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'Sri Lanka' },
       { '@type': 'Country', name: 'Worldwide' }
     ],
-    url: `${SITE_CONFIG.url}/services/${service.slug}/`,
+    url: service.url || `${SITE_CONFIG.url}/services/${service.slug}/`,
     description: service.description
+  };
+}
+
+export function getFAQSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
   };
 }
 
@@ -186,7 +234,7 @@ export function getArticleSchema(article: {
       name: SITE_CONFIG.name,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_CONFIG.url}/favicon.svg`
+        url: `${SITE_CONFIG.url}/images/logo-icon.png`
       }
     },
     datePublished: article.publishedAt,

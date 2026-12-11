@@ -4,16 +4,19 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import CTA from '../../components/CTA.astro';
 import { getServiceBySlug, SERVICES } from '../../config/services';
-import { getServiceSchema } from '../../lib/seo/schema';
+import { getServiceSchema, getFAQSchema } from '../../lib/seo/schema';
 
 const service = getServiceBySlug('website-development')!;
 const relatedServices = SERVICES.filter((s) => s.slug !== 'website-development');
 
-const serviceSchema = getServiceSchema({
-  title: service.title,
-  description: service.shortDescription,
-  slug: service.slug
-});
+const serviceSchema = [
+  getServiceSchema({
+    title: service.title,
+    description: service.shortDescription,
+    slug: service.slug
+  }),
+  getFAQSchema(service.faqs)
+];
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -65,6 +68,22 @@ const breadcrumbs = [
           size="lg"
           placement="service_page_hero"
         />
+      </div>
+
+      <!-- Dedicated Regional Website Development Links -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+        <a
+          href="/website-development-dubai/"
+          class="px-4 py-2 rounded-xl bg-[#081736] border border-amber-500/30 hover:border-amber-400 text-amber-300 hover:text-amber-200 transition-colors"
+        >
+          🇦🇪 Website Development in Dubai, UAE →
+        </a>
+        <a
+          href="/website-development-sri-lanka/"
+          class="px-4 py-2 rounded-xl bg-[#081736] border border-emerald-500/30 hover:border-emerald-400 text-emerald-300 hover:text-emerald-200 transition-colors"
+        >
+          🇱🇰 Website Development in Sri Lanka →
+        </a>
       </div>
     </header>
 

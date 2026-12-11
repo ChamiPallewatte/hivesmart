@@ -19,8 +19,10 @@ export interface SEOProps {
 
 export function buildMetadata(props: SEOProps = {}) {
   const siteTitle = props.title
-    ? `${props.title} | ${SITE_CONFIG.name}`
-    : `${SITE_CONFIG.name} | Web Development & Digital Solutions in Sri Lanka & Dubai`;
+    ? props.title.includes(SITE_CONFIG.name)
+      ? props.title
+      : `${props.title} | ${SITE_CONFIG.name}`
+    : `Website Development Dubai & Sri Lanka | ${SITE_CONFIG.name}`;
 
   const description = props.description || SITE_CONFIG.description;
   const canonical = props.canonical || SITE_CONFIG.url;
@@ -34,7 +36,9 @@ export function buildMetadata(props: SEOProps = {}) {
     canonical,
     ogImage,
     ogType,
-    keywords: props.keywords?.join(', ') || 'website development, web design sri lanka, web development dubai, cv design, mobile app development',
+    keywords:
+      props.keywords?.join(', ') ||
+      'website development dubai, website development sri lanka, web development company dubai, web design sri lanka, custom website development, wordpress development, ecommerce website',
     noindex,
     publishedTime: props.publishedTime,
     modifiedTime: props.modifiedTime,
