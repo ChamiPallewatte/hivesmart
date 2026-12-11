@@ -50,32 +50,32 @@ const techStack: { name: string; role: string; icon: IconName }[] = [
   { name: 'WhatsApp API', role: 'Instant Conversion', icon: 'chat' }
 ];
 
-// 5-Step Engineering Process
+// 5-Step Engineering Process (Concise & High-Visibility)
 const processSteps = [
   {
     step: '01',
-    title: 'Discovery & Strategic Scoping',
-    desc: 'We analyze your target market in Sri Lanka, Dubai, or globally, defining high-converting features and zero-bloat tech requirements.'
+    title: 'Scope & Strategy',
+    desc: 'Align goals for your Dubai or Sri Lanka market.'
   },
   {
     step: '02',
-    title: 'High-Fidelity UI/UX Architecture',
-    desc: 'Crafting pixel-perfect, mobile-first responsive wireframes and interactive prototypes with seamless WhatsApp inquiry triggers.'
+    title: 'Modern UI/UX',
+    desc: 'Clean, mobile-first layouts built for trust.'
   },
   {
     step: '03',
-    title: 'Edge-First Software Engineering',
-    desc: 'Developing on modern frameworks with clean semantic HTML, TypeScript, and serverless edge functions for sub-second execution.'
+    title: 'Fast Engineering',
+    desc: 'Sub-second Astro, WordPress & Ecommerce builds.'
   },
   {
     step: '04',
-    title: 'Core Web Vitals & SEO Rigor',
-    desc: 'Rigorous optimization achieving 95+ Google PageSpeed scores, automated XML sitemaps, JSON-LD Schema, and meta tagging.'
+    title: 'Google SEO Setup',
+    desc: 'Core Web Vitals, schema markup & sitemaps.'
   },
   {
     step: '05',
-    title: 'WhatsApp Launch & Real-Time Inquiries',
-    desc: 'Deploying to Cloudflare global network with instant WhatsApp routing to your regional consultants for continuous deal flow.'
+    title: 'WhatsApp Launch',
+    desc: 'Go live on Cloudflare with instant lead capture.'
   }
 ];
 ---
@@ -109,10 +109,9 @@ const processSteps = [
         </div>
         <div class="flex items-center gap-3 overflow-x-auto w-full md:w-auto py-2 no-scrollbar">
           {techStack.map((tech) => (
-            <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 whitespace-nowrap hover:border-amber-500/50 transition-colors">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-sm text-slate-200 whitespace-nowrap hover:border-amber-500/50 transition-colors">
               <Icon name={tech.icon} class="w-4 h-4 text-amber-400" />
               <span class="font-bold text-white">{tech.name}</span>
-              <span class="text-[10px] text-amber-300 font-mono">({tech.role})</span>
             </div>
           ))}
         </div>
@@ -127,16 +126,15 @@ const processSteps = [
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-3">
-          Core Capabilities
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-sm font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
+          Focus Service Spotlight
         </span>
         <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4 tracking-tight">
-          Specialized Digital Solutions <br />
-          <span class="text-gradient-gold">Engineered for Conversion</span>
+          Website Development <span class="text-gradient-gold">Built to Convert</span>
         </h2>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-          We focus on three high-impact disciplines. Every solution is architected from the ground up for speed, reliability, and business revenue.
+        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-normal">
+          Our core focus is fast, SEO-ready websites that bring real WhatsApp inquiries—alongside ATS CV Design and Mobile Apps.
         </p>
       </div>
 
@@ -192,22 +190,22 @@ const processSteps = [
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
         {processSteps.map((p) => (
           <div class="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 transition-all flex flex-col justify-between group">
             <div>
-              <span class="text-2xl sm:text-3xl font-black font-mono text-amber-400 group-hover:text-amber-300 transition-colors">
+              <span class="text-3xl font-black font-mono text-amber-400 group-hover:text-amber-300 transition-colors">
                 {p.step}
               </span>
-              <h3 class="text-base font-bold text-white mt-3 mb-2 group-hover:text-amber-300 transition-colors">
+              <h3 class="text-lg font-bold text-white mt-3 mb-2 group-hover:text-amber-300 transition-colors">
                 {p.title}
               </h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                 {p.desc}
               </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-amber-300 font-mono">
-              <span>Phase {p.step}</span>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-amber-300 font-mono">
+              <span>Step {p.step}</span>
               <span class="inline-flex items-center gap-1"><Icon name="check" class="w-3.5 h-3.5 text-emerald-400" /> Verified</span>
             </div>
           </div>
@@ -235,9 +233,9 @@ const processSteps = [
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center mb-6">
             <Icon name="bolt" class="w-6 h-6" />
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Sub-Second Global Edge Speeds</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Deployed across Cloudflare’s 300+ worldwide points of presence. Visitors in Colombo, Dubai, London, or New York experience instant, zero-lag page rendering.
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Sub-Second Speed</h3>
+          <p class="text-base text-slate-200 leading-relaxed">
+            Instant loading across Dubai, Sri Lanka, and worldwide on Cloudflare’s global edge network.
           </p>
         </div>
 
@@ -245,9 +243,9 @@ const processSteps = [
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center mb-6">
             <Icon name="chat" class="w-6 h-6" />
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Zero-Friction WhatsApp Funnels</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            We replace outdated, slow email forms with high-conversion 1-tap WhatsApp lead links that connect prospective clients straight to your senior team in real-time.
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Direct WhatsApp Leads</h3>
+          <p class="text-base text-slate-200 leading-relaxed">
+            1-tap WhatsApp buttons connect customers straight to your sales team—no slow contact forms.
           </p>
         </div>
 
@@ -255,9 +253,9 @@ const processSteps = [
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center mb-6">
             <Icon name="shield" class="w-6 h-6" />
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Clean, Plugin-Free Architecture</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            No fragile bloated templates or security vulnerabilities. Clean semantic HTML5, TypeScript, and modern edge runtimes ensure years of zero-headache stability.
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Clean &amp; Secure Code</h3>
+          <p class="text-base text-slate-200 leading-relaxed">
+            Plugin-free, Google SEO-friendly architecture you own 100% with zero bloated templates.
           </p>
         </div>
 
@@ -307,8 +305,8 @@ const processSteps = [
       <div class="space-y-4">
         {homeFaqs.map((faq) => (
           <div class="p-6 rounded-2xl bg-[#081736] border border-slate-800">
-            <h3 class="text-base font-bold text-white mb-2">{faq.question}</h3>
-            <p class="text-sm text-slate-300 leading-relaxed font-normal">{faq.answer}</p>
+            <h3 class="text-lg font-bold text-white mb-2">{faq.question}</h3>
+            <p class="text-base text-slate-200 leading-relaxed font-normal">{faq.answer}</p>
           </div>
         ))}
       </div>

@@ -20,12 +20,13 @@ import Icon from './Icon.astro';
     <div class="flex justify-center mb-6">
       <div class="p-2.5 px-4 rounded-3xl bg-[#081736]/90 border border-amber-500/40 shadow-xl shadow-amber-950/50 inline-flex items-center gap-3 backdrop-blur-xl">
         <img
-          src="/images/logo-icon.png"
+          src="/images/logo-icon.webp"
           alt="HiveSmart Official Mark"
-          class="w-9 h-9 md:w-10 md:h-10 object-contain drop-shadow"
+          class="w-10 h-10 object-contain drop-shadow"
           width="40"
           height="40"
           loading="eager"
+          decoding="async"
         />
         <div class="text-left">
           <span class="text-sm md:text-base font-black text-white tracking-tight leading-none block">
@@ -39,13 +40,13 @@ import Icon from './Icon.astro';
     </div>
 
     <!-- Live Regional Strategic Hubs Pill -->
-    <div class="inline-flex items-center gap-2.5 p-1.5 pr-4 rounded-full bg-[#081736]/80 border border-amber-500/30 shadow-lg mb-8 select-none backdrop-blur-md">
-      <span class="flex h-2.5 w-2.5 relative ml-1.5">
+    <div class="inline-flex items-center gap-2.5 p-2 px-4 rounded-full bg-[#081736]/80 border border-amber-500/30 shadow-lg mb-8 select-none backdrop-blur-md">
+      <span class="flex h-2.5 w-2.5 relative">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
       </span>
-      <span class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5 flex-wrap justify-center">
-        <span>Website Development Hubs:</span>
+      <span class="text-sm font-semibold text-slate-200 inline-flex items-center gap-1.5 flex-wrap justify-center">
+        <span>Serving</span>
         <a href="/website-development-sri-lanka/" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold underline underline-offset-2">
           <Icon name="lk" class="w-4 h-3" />
           <span>Sri Lanka</span>
@@ -64,19 +65,19 @@ import Icon from './Icon.astro';
       <span class="text-gradient-gold">Dubai &amp; Sri Lanka</span>
     </h1>
 
-    <!-- Supporting Narrative -->
-    <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-300 leading-relaxed mb-10 font-normal">
-      {SITE_CONFIG.subTagline} High-speed websites, ATS-friendly CV architecture, and custom mobile apps engineered for immediate customer acquisition.
+    <!-- Concise, High-Visibility Narrative -->
+    <p class="max-w-3xl mx-auto text-lg sm:text-2xl text-slate-200 leading-relaxed mb-10 font-medium">
+      Fast, SEO-ready business websites, WordPress &amp; Ecommerce stores—built to bring real WhatsApp leads. Plus ATS CV Design &amp; Mobile Apps.
     </p>
 
     <!-- CTAs Row -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
       <a
-        href="/services/"
-        class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base whitespace-nowrap text-[#081736] bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-500 shadow-xl shadow-amber-500/25 hover:shadow-2xl transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
+        href="/services/website-development/"
+        class="w-full sm:w-auto px-8 py-4 rounded-2xl font-black text-base sm:text-lg whitespace-nowrap text-[#081736] bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 hover:from-amber-300 hover:to-amber-500 shadow-xl shadow-amber-500/25 hover:shadow-2xl transition-all duration-200 active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer"
       >
-        <span>Explore Our Services</span>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <span>Explore Website Development</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
       </a>

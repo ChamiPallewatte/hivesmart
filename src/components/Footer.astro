@@ -15,29 +15,31 @@ const currentYear = new Date().getFullYear();
         <a href="/" class="flex items-center gap-3 group">
           <div class="p-1.5 rounded-xl bg-white/95 shadow-md flex items-center justify-center">
             <img
-              src="/images/logo-icon.png"
+              src="/images/logo-icon.webp"
               alt="Hive smart Logo"
               class="w-8 h-8 object-contain"
               width="32"
               height="32"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <span class="text-2xl font-black text-white tracking-tight">
             Hive <span class="text-amber-400">smart</span>
           </span>
         </a>
-        <p class="text-sm text-slate-300 leading-relaxed">
+        <p class="text-base text-slate-200 leading-relaxed">
           {SITE_CONFIG.subTagline}
         </p>
-        <p class="text-xs text-amber-300 font-medium">
-          Serving ambitious businesses in Sri Lanka, Dubai / UAE, and worldwide with edge-delivered performance engineering.
+        <p class="text-sm text-amber-300 font-medium">
+          Serving businesses in Sri Lanka, Dubai / UAE, and worldwide.
         </p>
       </div>
 
       <!-- Services Navigation -->
       <div class="space-y-4">
         <p class="text-sm font-bold uppercase tracking-wider text-white">Services</p>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2.5 text-base">
           <li>
             <a href="/services/website-development/" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-medium text-amber-300">
               <span class="text-amber-400 text-xs">●</span> Website Development (Primary)
@@ -87,12 +89,12 @@ const currentYear = new Date().getFullYear();
           <Icon name="lk" class="w-5 h-3.5" />
           <p class="text-sm font-bold uppercase tracking-wider text-white">Sri Lanka Office</p>
         </div>
-        <p class="text-sm text-slate-300 leading-snug">
+        <p class="text-base text-slate-200 leading-snug">
           {SITE_CONFIG.contacts.sriLanka.fullAddress}
         </p>
-        <div class="space-y-1.5 text-xs">
-          <p class="text-slate-400">Direct Line: 
-            <a href={`tel:${SITE_CONFIG.contacts.sriLanka.phoneTel}`} class="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 ml-1">
+        <div class="space-y-2 text-sm">
+          <p class="text-slate-300">Direct Line: 
+            <a href={`tel:${SITE_CONFIG.contacts.sriLanka.phoneTel}`} class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 ml-1">
               {SITE_CONFIG.contacts.sriLanka.phoneDisplay}
             </a>
           </p>
@@ -120,12 +122,12 @@ const currentYear = new Date().getFullYear();
           <Icon name="uae" class="w-5 h-3.5" />
           <p class="text-sm font-bold uppercase tracking-wider text-white">Dubai / UAE Office</p>
         </div>
-        <p class="text-sm text-slate-300 leading-snug">
+        <p class="text-base text-slate-200 leading-snug">
           {SITE_CONFIG.contacts.dubai.fullAddress}
         </p>
-        <div class="space-y-1.5 text-xs">
-          <p class="text-slate-400">Direct Line: 
-            <a href={`tel:${SITE_CONFIG.contacts.dubai.phoneTel}`} class="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 ml-1">
+        <div class="space-y-2 text-sm">
+          <p class="text-slate-300">Direct Line: 
+            <a href={`tel:${SITE_CONFIG.contacts.dubai.phoneTel}`} class="text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 ml-1">
               {SITE_CONFIG.contacts.dubai.phoneDisplay}
             </a>
           </p>
@@ -150,7 +152,7 @@ const currentYear = new Date().getFullYear();
     </div>
 
     <!-- Bottom Copyright & Direct Legal Disclaimer -->
-    <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-300 gap-4">
+    <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-slate-300 gap-4">
       <p>© {currentYear} {SITE_CONFIG.legalName}. All rights reserved.</p>
       <div class="flex items-center gap-6">
         <a href="/about/" class="text-slate-300 hover:text-amber-300 transition-colors">About Agency</a>

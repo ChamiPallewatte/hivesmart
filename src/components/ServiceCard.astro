@@ -22,9 +22,9 @@ const isPrimary = service.isPrimary;
 >
   {isPrimary && (
     <div class="absolute -top-3.5 right-8">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-gradient-to-r from-amber-400 to-amber-500 text-[#081736] shadow-md">
-        <Icon name="star" class="w-3 h-3" />
-        <span>High Demand Core Specialization</span>
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-[#081736] shadow-md">
+        <Icon name="star" class="w-3.5 h-3.5" />
+        <span>Focus Service • Most Popular</span>
       </span>
     </div>
   )}
@@ -33,10 +33,10 @@ const isPrimary = service.isPrimary;
     <!-- Top Meta Row -->
     <div class="flex items-center justify-between mb-5">
       <span
-        class={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full ${
+        class={`text-xs sm:text-sm font-black uppercase tracking-wider px-3.5 py-1 rounded-full ${
           isPrimary
             ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-            : 'bg-slate-800 text-slate-300 border border-slate-700'
+            : 'bg-slate-800 text-slate-200 border border-slate-700'
         }`}
       >
         {service.badge}
@@ -45,37 +45,37 @@ const isPrimary = service.isPrimary;
       <!-- Service Detail Arrow Link -->
       <a
         href={`/services/${service.slug}/`}
-        class="text-xs font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group/link"
+        class="text-sm font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group/link whitespace-nowrap"
       >
-        <span>Specifications & Pricing</span>
-        <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <span>View Details</span>
+        <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
         </svg>
       </a>
     </div>
 
     <!-- Title & Tagline -->
-    <h3 class={`text-2xl font-black tracking-tight text-white mb-2 ${isPrimary ? 'sm:text-3xl' : ''}`}>
+    <h3 class={`text-2xl font-black tracking-tight text-white mb-2 ${isPrimary ? 'sm:text-4xl' : 'sm:text-3xl'}`}>
       <a href={`/services/${service.slug}/`} class="hover:text-amber-400 transition-colors">
         {service.title}
       </a>
     </h3>
-    <p class="text-sm font-semibold text-amber-400 mb-4">
+    <p class="text-base sm:text-lg font-semibold text-amber-300 mb-4">
       {service.tagline}
     </p>
 
     <!-- Description -->
-    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
+    <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6 font-normal">
       {service.shortDescription}
     </p>
 
-    <!-- Sub-services / Key Features Pill Grid -->
-    <div class="space-y-2.5 mb-8">
-      <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Included Technical Capabilities:</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        {service.subServices.slice(0, isPrimary ? 6 : 4).map((sub) => (
-          <div class="flex items-start gap-2 text-xs font-medium text-slate-200 p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
-            <svg class="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Concise Key Features Grid -->
+    <div class="space-y-3 mb-8">
+      <p class="text-sm font-bold uppercase tracking-wider text-amber-400">Key Deliverables:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {service.subServices.slice(0, 4).map((sub) => (
+          <div class="flex items-center gap-2.5 text-sm sm:text-base font-semibold text-slate-100 p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+            <svg class="w-5 h-5 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
             </svg>
             <span>{sub.title}</span>
@@ -89,9 +89,9 @@ const isPrimary = service.isPrimary;
   <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
     <a
       href={`/services/${service.slug}/`}
-      class="text-xs sm:text-sm font-bold text-slate-300 hover:text-amber-400 transition-colors"
+      class="text-sm sm:text-base font-bold text-slate-200 hover:text-amber-400 transition-colors"
     >
-      Explore 5-Step Process & FAQs →
+      See Process &amp; FAQs →
     </a>
 
     <div class="flex items-center gap-2 w-full sm:w-auto">

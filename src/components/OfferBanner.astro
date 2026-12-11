@@ -1,0 +1,45 @@
+---
+import { buildWhatsAppUrl, getWhatsAppTrackingAttributes } from '../lib/whatsapp/links';
+import Icon from './Icon.astro';
+
+const promoMessage =
+  "Hi HiveSmart, I'd like to claim the First 10 Customers Discount on your services.";
+const promoUrl = buildWhatsAppUrl({
+  location: 'uae',
+  customMessage: promoMessage
+});
+const trackingAttrs = getWhatsAppTrackingAttributes({
+  service: 'First 10 Customers Discount',
+  location: 'uae',
+  placement: 'top_promo_banner'
+});
+---
+
+<div
+  class="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-[#050e22] border-b-2 border-amber-500 shadow-lg"
+  role="region"
+  aria-label="Special Promotional Offer"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 text-center">
+    <div class="flex items-center justify-center flex-wrap gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#050e22] text-amber-300 text-xs font-black uppercase tracking-wider whitespace-nowrap">
+        <Icon name="star" class="w-3.5 h-3.5" />
+        <span>Limited Offer</span>
+      </span>
+      <p class="text-sm sm:text-base font-extrabold tracking-tight text-[#050e22]">
+        First 10 Customers Get an Exclusive Discount on ALL Services!
+      </p>
+    </div>
+
+    <a
+      href={promoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#050e22] hover:bg-[#0f2752] text-white text-sm font-bold whitespace-nowrap shadow-md transition-all active:scale-95"
+      {...trackingAttrs}
+    >
+      <Icon name="chat" class="w-4 h-4 text-amber-300" />
+      <span>Claim Discount →</span>
+    </a>
+  </div>
+</div>

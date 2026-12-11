@@ -9,6 +9,9 @@ export default defineConfig({
   adapter: cloudflare({
     imageService: 'passthrough'
   }),
+  build: {
+    inlineStylesheets: 'always'
+  },
   session: false,
   integrations: [
     sitemap({
