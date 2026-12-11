@@ -1,7 +1,7 @@
 ---
 import { SITE_CONFIG } from '../../config/site';
 import { SERVICES } from '../../config/services';
-import { getAllPosts, type StaticBlogPost } from '../../lib/database/initial-posts';
+import { getAllPosts, isPostPublished, type StaticBlogPost } from '../../lib/database/initial-posts';
 import { getBlogArticles, createBlogPost, deleteBlogPost } from '../../lib/database/db';
 import '../../styles/global.css';
 
@@ -97,8 +97,8 @@ if (Astro.request.method === 'POST') {
   }
 }
 
-// Retrieve articles
-const posts = getAllPosts();
+// Retrieve all articles (including scheduled ones for admin visibility)
+const posts = getAllPosts({ includeScheduled: true });
 ---
 
 <!doctype html>
@@ -471,9 +471,15 @@ const posts = getAllPosts();
                         </td>
                         <td class="p-4 font-mono">{post.readingTime} min</td>
                         <td class="p-4">
-                          <span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold text-[10px]">
-                            ● Published
-                          </span>
+                          {isPostPublished(post) ? (
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-bold text-[10px] whitespace-nowrap">
+                              ● Published
+                            </span>
+                          ) : (
+                            <span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700 font-bold text-[10px] whitespace-nowrap">
+                              ⏳ Scheduled ({new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})
+                            </span>
+                          )}
                         </td>
                         <td class="p-4 text-right space-x-2">
                           <a

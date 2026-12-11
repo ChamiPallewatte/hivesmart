@@ -7,6 +7,8 @@ import CTA from '../components/CTA.astro';
 import { SERVICES } from '../config/services';
 import { getAllPosts } from '../lib/database/initial-posts';
 
+export const prerender = false;
+
 const recentPosts = getAllPosts().slice(0, 3);
 
 // Tech Stack Showcase

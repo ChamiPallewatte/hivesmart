@@ -5,6 +5,8 @@ import BlogCard from '../../components/BlogCard.astro';
 import CTA from '../../components/CTA.astro';
 import { getAllPosts } from '../../lib/database/initial-posts';
 
+export const prerender = false;
+
 const posts = getAllPosts();
 const featuredPost = posts[0];
 const remainingPosts = posts.slice(1);

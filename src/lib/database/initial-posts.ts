@@ -288,18 +288,265 @@ At HiveSmart, speed is baked into our development lifecycle:
 
 Speed builds trust. When your website opens instantaneously, visitors immediately perceive your business as modern, capable, and reliable.
 `
+  },
+  {
+    id: 'post-6',
+    slug: 'website-development-company-dubai-2026-checklist',
+    title: 'How to Choose the Best Website Development Company in Dubai (2026 Business Checklist)',
+    description:
+      'A practical guide for UAE founders and corporate leaders on evaluating website development agencies in Dubai—covering speed, bilingual Arabic/English UX, SEO, and WhatsApp conversions.',
+    category: {
+      name: 'Website Development',
+      slug: 'website-development'
+    },
+    tags: ['Website Development Dubai', 'Web Design UAE', 'Dubai Business', 'Technical SEO', 'WhatsApp Leads'],
+    author: 'Senior Web Architect',
+    readingTime: 6,
+    published: true,
+    publishedAt: '2026-12-12T02:30:00+04:00',
+    updatedAt: '2026-12-12T02:30:00+04:00',
+    featuredImage: '/images/blog/sri-lanka-dubai-tech.svg',
+    seoTitle: 'Website Development Company in Dubai: 2026 Business Checklist | HiveSmart',
+    seoDescription:
+      'Looking for website development in Dubai? Learn the 6 technical criteria—sub-second UAE speed, bilingual RTL support, schema SEO, and WhatsApp funnels—before hiring an agency.',
+    content: `
+## Choosing a Website Development Partner in Dubai’s Competitive Market
+
+Dubai is one of the fastest-moving commercial ecosystems in the world. Whether your company operates in Business Bay, DIFC, Al Rigga, Deira, or Dubai Marina, prospects judge your credibility within seconds of opening your website on their phone.
+
+Yet many UAE businesses spend thousands of dirhams on agencies that deliver slow, bloated WordPress templates with zero Google visibility and clunky contact forms nobody fills out.
+
+### 1. Sub-Second UAE Edge Performance
+
+Over 80% of B2B and consumer browsing in Dubai happens on mobile 4G and 5G devices. Before signing with any agency, test their live portfolio on Google PageSpeed Insights. Look for:
+- **Largest Contentful Paint (LCP)** under 1.5 seconds
+- **Zero bloated page builders** adding megabytes of unused scripts
+- **Global CDN edge caching** with UAE data center nodes such as Cloudflare
+
+### 2. Bilingual English & Arabic (RTL) Architecture
+
+If your business serves government entities, Emirati enterprises, or local retail shoppers across the UAE, your website architecture should support clean English (LTR) and Arabic (RTL) layouts without breaking navigation, typography, or mobile grids.
+
+### 3. Google SEO & Local Schema Built From Day One
+
+Ranking for competitive terms like **website development Dubai** or your core industry keywords requires clean semantic HTML, fast Core Web Vitals, canonical URLs, XML sitemaps, and structured JSON-LD (LocalBusiness, Service, and FAQPage schemas).
+
+### 4. UAE Payment Gateways & WhatsApp Lead Capture
+
+In Dubai, buyers expect immediate communication. Replacing passive email forms with direct WhatsApp consultation buttons (+971 54 771 5370) and integrating trusted UAE payment gateways like Telr, Stripe UAE, or Network International dramatically improves lead-to-close speed.
+
+### 5. Full Source Code & Domain Ownership
+
+Ensure your contract explicitly gives your company 100% ownership of your domain, hosting account, Git repository, and design assets with zero agency lock-in.
+`
+  },
+  {
+    id: 'post-7',
+    slug: 'website-development-sri-lanka-cost-features-guide',
+    title: 'Website Development in Sri Lanka: Pricing, Features & ROI Guide for Growing Businesses',
+    description:
+      'Everything Sri Lankan business owners in Colombo, Kegalle, Kandy, and Galle need to know about website development costs, PayHere integration, and ranking on Google Sri Lanka.',
+    category: {
+      name: 'Website Development',
+      slug: 'website-development'
+    },
+    tags: ['Website Development Sri Lanka', 'Web Design Colombo', 'PayHere', 'Sri Lanka SMEs', 'SEO'],
+    author: 'Senior Web Architect',
+    readingTime: 6,
+    published: true,
+    publishedAt: '2026-12-13T09:00:00+04:00',
+    updatedAt: '2026-12-13T09:00:00+04:00',
+    featuredImage: '/images/blog/custom-web-dev.svg',
+    seoTitle: 'Website Development in Sri Lanka: Cost, Features & ROI Guide | HiveSmart',
+    seoDescription:
+      'Understand website development pricing in Sri Lanka, essential features for Colombo and island-wide businesses, PayHere integration, and how to rank on Google Sri Lanka.',
+    content: `
+## What Makes a Business Website Succeed in Sri Lanka?
+
+Across Colombo, Kegalle, Kandy, Galle, and Negombo, Sri Lankan consumers increasingly search Google before calling a service provider or visiting a store. A cheap, slow template might check a box, but it rarely ranks on page one or brings consistent WhatsApp inquiries.
+
+### 1. Mobile-First Speed for Sri Lankan 4G Networks
+
+More than 85% of Sri Lankan web users browse on smartphones over Dialog, Mobitel, or Airtel mobile data. Heavy images and unoptimized scripts make pages stall on mobile connections. Lightweight, clean codebases ensure your website opens almost instantly anywhere on the island.
+
+### 2. Local Payment Gateways (LKR & USD)
+
+If you sell products, accept bookings, or serve international tourism clients, your platform should integrate smoothly with Sri Lankan payment infrastructure:
+- **PayHere** for local Visa, Mastercard, Genie, and eZ Cash payments
+- **Commercial Bank & Sampath IPG** for enterprise retail
+- **Stripe** for international USD/AED/GBP revenue
+
+### 3. Direct WhatsApp Inquiry Funnels
+
+Sri Lankan buyers prefer quick, personal conversations over waiting two days for an email reply. Positioning clear WhatsApp CTAs with pre-filled service messages turns passive traffic into immediate sales conversations.
+
+### 4. Essential Technical SEO for Google.lk
+
+To rank for competitive local keywords like **website development Sri Lanka** or your niche services, your site needs clean H1–H3 heading hierarchy, localized landing pages, fast load times, and valid LocalBusiness schema pointing to your Sri Lankan service areas.
+
+### 5. Transparent Scope & Scalable Architecture
+
+Start with a fast, conversion-focused core platform that you own completely, and expand into ecommerce, booking portals, or custom dashboards as your business grows.
+`
+  },
+  {
+    id: 'post-8',
+    slug: 'ecommerce-website-development-dubai-sri-lanka-payments',
+    title: 'Ecommerce Website Development for Dubai & Sri Lanka: Payment Gateways, Checkout UX & WhatsApp Recovery',
+    description:
+      'How to build high-converting online stores for the UAE and Sri Lankan markets with Telr, Stripe, PayHere, Cash-on-Delivery workflows, and automated WhatsApp order recovery.',
+    category: {
+      name: 'Website Development',
+      slug: 'website-development'
+    },
+    tags: ['Ecommerce Website', 'Dubai Ecommerce', 'Sri Lanka Online Store', 'Payment Gateways', 'Conversion'],
+    author: 'Digital Marketing Strategist',
+    readingTime: 7,
+    published: true,
+    publishedAt: '2026-12-14T09:00:00+04:00',
+    updatedAt: '2026-12-14T09:00:00+04:00',
+    featuredImage: '/images/blog/speed-optimization.svg',
+    seoTitle: 'Ecommerce Website Development Dubai & Sri Lanka Guide | HiveSmart',
+    seoDescription:
+      'Build a fast, high-converting online store for Dubai and Sri Lanka. Compare Telr, Stripe, Network International, and PayHere plus mobile checkout UX tips.',
+    content: `
+## Engineering an Online Store That Actually Converts
+
+Launching an ecommerce website in Dubai or Sri Lanka takes more than uploading product photos to a generic theme. Checkout friction, slow mobile product pages, and missing local payment methods are the top reasons shoppers abandon their carts.
+
+### 1. Choosing the Right Payment Gateways by Region
+
+Every market has preferred payment rails that buyers trust:
+- **Dubai & UAE**: Stripe UAE, Telr, Network International, Apple Pay, and Buy-Now-Pay-Later options like Tabby or Tamara.
+- **Sri Lanka**: PayHere, WebXPay, Commercial Bank / Sampath Bank IPG, plus verified Cash-on-Delivery (COD) confirmation flows.
+
+### 2. Single-Page Mobile Checkout UX
+
+Every extra form field during checkout drops conversion rates. Keep mobile checkout streamlined with guest checkout enabled, clear delivery fee calculations upfront, and saved address autofill.
+
+### 3. WhatsApp Cart Recovery & Instant Order Support
+
+In both the UAE and South Asia, customers frequently have one quick question about sizing, delivery timing, or bulk pricing before paying. Placing a contextual **Order / Ask on WhatsApp** button directly on product pages recovers hesitant buyers before they leave.
+
+### 4. Sub-Second Product Filtering & SEO
+
+Clean category URLs, compressed WebP product imagery, and Product JSON-LD structured data help your online store rank organically on Google Shopping and web search without relying solely on paid ads.
+`
+  },
+  {
+    id: 'post-9',
+    slug: 'custom-wordpress-vs-astro-website-development-2026',
+    title: 'Custom WordPress vs. Modern Astro Website Development: Which Stack Wins Google Rankings?',
+    description:
+      'A practical technical breakdown comparing custom Gutenberg WordPress builds against modern Astro + Cloudflare edge websites for speed, security, and SEO.',
+    category: {
+      name: 'Performance Optimization',
+      slug: 'performance-optimization'
+    },
+    tags: ['WordPress Development', 'Astro', 'Cloudflare', 'Core Web Vitals', 'Website Speed'],
+    author: 'Web Performance Specialist',
+    readingTime: 6,
+    published: true,
+    publishedAt: '2026-12-15T09:00:00+04:00',
+    updatedAt: '2026-12-15T09:00:00+04:00',
+    featuredImage: '/images/blog/custom-web-dev.svg',
+    seoTitle: 'Custom WordPress vs Astro Website Development 2026 | HiveSmart',
+    seoDescription:
+      'Compare custom WordPress and Astro + Cloudflare website development for speed, security, maintenance, and Google Core Web Vitals rankings.',
+    content: `
+## Selecting the Right Web Architecture for Your Business
+
+When commissioning a new website, business owners often hear two very different recommendations: traditional WordPress or modern edge frameworks like Astro. Both can deliver strong results when engineered properly—and both fail when built carelessly.
+
+### 1. When Custom WordPress Makes Sense
+
+WordPress powers a huge share of the web because marketing teams love its familiar editing dashboard. However, standard agencies often stack Elementor, Divi, and 30+ third-party plugins, creating slow load times and security risks.
+- **The Right Way**: Custom Gutenberg block themes, zero bloated page builders, strict plugin hygiene, and Cloudflare edge caching.
+- **Best For**: Content-heavy corporate blogs, editorial teams publishing daily, and WooCommerce stores requiring deep plugin ecosystems.
+
+### 2. When Astro + Cloudflare Edge Dominates
+
+Modern frameworks like Astro compile pages into clean, zero-bloat HTML and ship JavaScript only where interactive components require it.
+- **Speed**: Consistent 95–100 Google Lighthouse scores and sub-second loads across Dubai, Sri Lanka, and global PoPs.
+- **Security**: Minimal attack surface with zero vulnerable PHP plugin chains.
+- **Best For**: High-converting agency sites, corporate service brands, landing pages, and SEO-focused lead generation platforms.
+
+### 3. The Verdict for Google Rankings
+
+Google does not reward a specific framework name—it rewards **fast Core Web Vitals, clean semantic HTML, crawlable architecture, and helpful content**. Whether we build your site in custom WordPress or Astro, engineering quality determines where you rank.
+`
+  },
+  {
+    id: 'post-10',
+    slug: 'whatsapp-lead-generation-websites-dubai-sri-lanka',
+    title: 'Why WhatsApp-First Websites Outperform Contact Forms in Dubai and Sri Lanka',
+    description:
+      'Learn how replacing slow email contact forms with pre-filled WhatsApp lead funnels and analytics tracking doubles inquiry conversion rates across the UAE and Sri Lanka.',
+    category: {
+      name: 'Market Strategy',
+      slug: 'market-strategy'
+    },
+    tags: ['WhatsApp Marketing', 'Lead Generation', 'Dubai Business', 'Sri Lanka Business', 'CRO'],
+    author: 'Digital Marketing Strategist',
+    readingTime: 5,
+    published: true,
+    publishedAt: '2026-12-16T09:00:00+04:00',
+    updatedAt: '2026-12-16T09:00:00+04:00',
+    featuredImage: '/images/blog/mobile-app-stack.svg',
+    seoTitle: 'WhatsApp-First Websites for Dubai & Sri Lanka Leads | HiveSmart',
+    seoDescription:
+      'Discover why WhatsApp-first website architecture generates faster, higher-quality leads than traditional contact forms for businesses in Dubai and Sri Lanka.',
+    content: `
+## The Problem With Traditional Website Contact Forms
+
+Ask any business owner in Dubai or Sri Lanka how many leads come from their website’s generic "Contact Us" form, and you will hear the same story: spam submissions, missing phone numbers, and cold leads who already hired a competitor while waiting for an email reply.
+
+### 1. Matching Real Customer Behavior
+
+In both the UAE and Sri Lanka, business communication runs on WhatsApp. Decision-makers prefer sending a quick message directly from their phone rather than filling out six form fields and waiting 24 hours.
+
+### 2. Context-Aware Prefilled Messages
+
+Not all WhatsApp buttons are equal. Instead of a generic link that just says "Hi", smart conversion architecture attaches service-specific prefilled text:
+- On a **Website Development** page, the message automatically states the visitor is inquiring about a website project.
+- On an **Ecommerce** or **Mobile App** section, your sales team immediately sees what solution the prospect wants before typing a single word.
+
+### 3. Regional Routing & Instant Trust
+
+Businesses serving multiple hubs—such as Dubai (+971 54 771 5370) and Sri Lanka (+94 77 809 1278)—can route visitors straight to the local team with zero friction, while tracking every tap as a structured **whatsapp_click** conversion event in Google Analytics 4.
+
+### 4. Turning Traffic Into Real Conversations
+
+Combining high-intent Google SEO traffic with zero-friction WhatsApp conversion funnels turns your website from a static digital brochure into an active 24/7 sales pipeline.
+`
   }
 ];
 
-export function getAllPosts(): StaticBlogPost[] {
-  return INITIAL_BLOG_POSTS;
+export function isPostPublished(post: StaticBlogPost, now = Date.now()): boolean {
+  if (!post.published) return false;
+  const publishTime = new Date(post.publishedAt).getTime();
+  return Number.isNaN(publishTime) ? true : publishTime <= now;
 }
 
-export function getPostBySlug(slug: string): StaticBlogPost | undefined {
-  return INITIAL_BLOG_POSTS.find((p) => p.slug === slug);
+export function getAllPosts(options: { includeScheduled?: boolean } = {}): StaticBlogPost[] {
+  const now = Date.now();
+  const list = options.includeScheduled
+    ? [...INITIAL_BLOG_POSTS]
+    : INITIAL_BLOG_POSTS.filter((p) => isPostPublished(p, now));
+
+  return list.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+}
+
+export function getPostBySlug(slug: string, options: { includeScheduled?: boolean } = {}): StaticBlogPost | undefined {
+  const post = INITIAL_BLOG_POSTS.find((p) => p.slug === slug);
+  if (!post) return undefined;
+  if (!options.includeScheduled && !isPostPublished(post)) return undefined;
+  return post;
 }
 
 export function getRelatedPosts(currentSlug: string, limit = 2): StaticBlogPost[] {
-  return INITIAL_BLOG_POSTS.filter((p) => p.slug !== currentSlug).slice(0, limit);
+  return getAllPosts()
+    .filter((p) => p.slug !== currentSlug)
+    .slice(0, limit);
 }
 
