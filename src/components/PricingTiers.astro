@@ -9,195 +9,93 @@ interface Props {
 
 const { defaultRegion = 'dubai', showSwitcher = true } = Astro.props;
 
-interface Tier {
-  name: string;
-  price: string;
-  tag: string;
-  summary: string;
-  features: string[];
-  featured?: boolean;
-  waMessage: string;
-}
-
-const dubaiTiers: Tier[] = [
+const regions = [
   {
-    name: 'Starter Business Website',
-    price: 'From 500 AED',
-    tag: 'First 10 Customers Offer',
-    summary: 'Fast, mobile-ready business site built to convert Dubai visitors on WhatsApp.',
+    id: 'dubai',
+    title: 'Dubai / UAE Websites',
+    price: 'Starting from 500 AED',
+    badge: 'First 10 Customers Offer',
+    flag: 'uae' as const,
+    location: 'uae' as const,
+    borderClass: 'border-amber-400 shadow-amber-950/50',
+    badgeClass: 'bg-amber-400 text-[#050e22]',
+    buttonClass: 'bg-sky-700 hover:bg-sky-800 text-white shadow-lg',
+    summary:
+      'Custom, mobile-ready websites for Dubai & UAE businesses—built for speed, Google SEO, and direct WhatsApp leads.',
     features: [
-      'Custom responsive landing / business site',
-      'Direct WhatsApp & call lead buttons',
-      'Google SEO setup & fast Cloudflare edge',
-      '100% domain & code ownership'
+      'Responsive business, WordPress or Ecommerce setup',
+      'Direct WhatsApp (+971 54 771 5370) & call integration',
+      'Google SEO setup & fast Cloudflare edge hosting',
+      '100% domain & source code ownership'
     ],
-    featured: true,
     waMessage:
-      "Hi HiveSmart Dubai, I'd like to book the Starter Business Website (From 500 AED) under the First 10 Customers offer."
+      "Hi HiveSmart Dubai, I'd like to get started with Website Development (Starting from 500 AED) under the First 10 Customers offer."
   },
   {
-    name: 'Growth WordPress / Corporate',
-    price: 'From 1,200 AED',
-    tag: 'Multi-Page & CMS',
-    summary: 'Full company website with easy content updates, blog, and bilingual readiness.',
+    id: 'sri-lanka',
+    title: 'Sri Lanka Websites',
+    price: 'Starting from 50,000 LKR',
+    badge: 'First 10 Customers Offer',
+    flag: 'lk' as const,
+    location: 'lk' as const,
+    borderClass: 'border-emerald-400 shadow-emerald-950/50',
+    badgeClass: 'bg-amber-400 text-[#050e22]',
+    buttonClass: 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg',
+    summary:
+      'Fast, SEO-ready websites for Sri Lankan businesses in Colombo, Kegalle, Kandy & island-wide with local payment support.',
     features: [
-      'Multi-page custom WordPress or Astro build',
-      'English / Arabic (RTL) layout ready',
-      'On-page SEO, JSON-LD schema & GA4 tracking',
-      '95+ Google PageSpeed optimization'
+      'Responsive business, WordPress or Ecommerce setup',
+      'Direct WhatsApp (+94 77 809 1278) & call integration',
+      'Google Sri Lanka SEO & PayHere / local bank ready',
+      '100% domain & source code ownership'
     ],
     waMessage:
-      "Hi HiveSmart Dubai, I'm interested in the Growth WordPress / Corporate Website (From 1,200 AED)."
-  },
-  {
-    name: 'UAE Ecommerce Store',
-    price: 'From 2,200 AED',
-    tag: 'Online Shop',
-    summary: 'Complete online store with UAE payment gateways and WhatsApp order recovery.',
-    features: [
-      'Product catalog & mobile-first checkout',
-      'Stripe, Telr & Network International ready',
-      'WhatsApp order & cart recovery triggers',
-      'Admin order & inventory dashboard'
-    ],
-    waMessage:
-      "Hi HiveSmart Dubai, I'm interested in the UAE Ecommerce Store package (From 2,200 AED)."
+      "Hi HiveSmart Sri Lanka, I'd like to get started with Website Development (Starting from 50,000 LKR) under the First 10 Customers offer."
   }
 ];
 
-const slTiers: Tier[] = [
-  {
-    name: 'Starter Business Website',
-    price: 'From 50,000 LKR',
-    tag: 'First 10 Customers Offer',
-    summary: 'Clean, mobile-first business website engineered for Google Sri Lanka & WhatsApp leads.',
-    features: [
-      'Custom responsive business website',
-      'Direct WhatsApp & call lead buttons',
-      'Google SEO setup & fast 4G loading',
-      '100% domain & code ownership'
-    ],
-    featured: true,
-    waMessage:
-      "Hi HiveSmart Sri Lanka, I'd like to book the Starter Business Website (From 50,000 LKR) under the First 10 Customers offer."
-  },
-  {
-    name: 'Growth WordPress / Corporate',
-    price: 'From 95,000 LKR',
-    tag: 'Multi-Page & CMS',
-    summary: 'Scalable company site with blog CMS, speed optimization, and local SEO.',
-    features: [
-      'Multi-page custom WordPress or Astro build',
-      'Easy blog & service updates',
-      'On-page SEO, JSON-LD schema & GA4 tracking',
-      '95+ Google PageSpeed optimization'
-    ],
-    waMessage:
-      "Hi HiveSmart Sri Lanka, I'm interested in the Growth WordPress / Corporate Website (From 95,000 LKR)."
-  },
-  {
-    name: 'Sri Lanka Ecommerce Store',
-    price: 'From 160,000 LKR',
-    tag: 'Online Shop',
-    summary: 'Full online store with PayHere, local bank gateways, and COD order workflows.',
-    features: [
-      'Product catalog & mobile-first checkout',
-      'PayHere, Commercial Bank & Stripe ready',
-      'Cash-on-Delivery & WhatsApp order alerts',
-      'Admin order & inventory dashboard'
-    ],
-    waMessage:
-      "Hi HiveSmart Sri Lanka, I'm interested in the Sri Lanka Ecommerce Store package (From 160,000 LKR)."
-  }
-];
+const visibleRegions = showSwitcher ? regions : regions.filter((r) => r.id === defaultRegion);
 ---
 
 <section class="py-20 bg-[#050e22] border-t border-slate-800/80" id="pricing">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
       <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-sm font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-3">
         <Icon name="star" class="w-4 h-4" />
-        <span>Transparent Starting Prices</span>
+        <span>Launch Pricing</span>
       </span>
       <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4 tracking-tight">
-        Website Development <span class="text-gradient-gold">Packages</span>
+        Website Development <span class="text-gradient-gold">Starting Rates</span>
       </h2>
       <p class="text-base sm:text-xl text-slate-200 leading-relaxed">
-        First 10 customers get our launch discount rate—transparent pricing with zero hidden fees.
+        First 10 customers receive our exclusive launch discount—custom quotes tailored to your exact project scope.
       </p>
     </div>
 
-    {showSwitcher && (
-      <div class="flex items-center justify-center gap-3 mb-12" role="tablist" aria-label="Select pricing region">
-        <button
-          type="button"
-          data-pricing-tab="dubai"
-          role="tab"
-          aria-selected={defaultRegion === 'dubai' ? 'true' : 'false'}
-          class={`pricing-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold whitespace-nowrap transition-all cursor-pointer border ${
-            defaultRegion === 'dubai'
-              ? 'bg-amber-400 text-[#050e22] border-amber-300 shadow-lg'
-              : 'bg-[#081736] text-slate-200 border-slate-700 hover:border-amber-400'
-          }`}
-        >
-          <Icon name="uae" class="w-5 h-3.5" />
-          <span>Dubai (From 500 AED)</span>
-        </button>
-        <button
-          type="button"
-          data-pricing-tab="sri-lanka"
-          role="tab"
-          aria-selected={defaultRegion === 'sri-lanka' ? 'true' : 'false'}
-          class={`pricing-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold whitespace-nowrap transition-all cursor-pointer border ${
-            defaultRegion === 'sri-lanka'
-              ? 'bg-amber-400 text-[#050e22] border-amber-300 shadow-lg'
-              : 'bg-[#081736] text-slate-200 border-slate-700 hover:border-amber-400'
-          }`}
-        >
-          <Icon name="lk" class="w-5 h-3.5" />
-          <span>Sri Lanka (From 50,000 LKR)</span>
-        </button>
-      </div>
-    )}
-
-    <!-- Dubai Packages -->
-    <div
-      data-pricing-panel="dubai"
-      class={`grid grid-cols-1 lg:grid-cols-3 gap-8 ${defaultRegion === 'dubai' ? '' : 'hidden'}`}
-    >
-      {dubaiTiers.map((tier) => {
-        const waUrl = buildWhatsAppUrl({ location: 'uae', customMessage: tier.waMessage });
+    <div class={`grid grid-cols-1 ${visibleRegions.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl mx-auto'} gap-8`}>
+      {visibleRegions.map((item) => {
+        const waUrl = buildWhatsAppUrl({ location: item.location, customMessage: item.waMessage });
         const attrs = getWhatsAppTrackingAttributes({
-          service: `Pricing - ${tier.name}`,
-          location: 'uae',
-          placement: 'pricing_card_dubai'
+          service: `Pricing - ${item.title}`,
+          location: item.location,
+          placement: `pricing_card_${item.id}`
         });
         return (
-          <div
-            class={`rounded-3xl p-8 flex flex-col justify-between transition-all card-glow-hover ${
-              tier.featured
-                ? 'bg-[#081736] border-2 border-amber-400 shadow-2xl shadow-amber-950/50'
-                : 'bg-[#081736]/80 border border-slate-800 hover:border-amber-500/50'
-            }`}
-          >
+          <div class={`rounded-3xl p-8 sm:p-10 bg-[#081736] border-2 shadow-2xl flex flex-col justify-between card-glow-hover ${item.borderClass}`}>
             <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap ${
-                  tier.featured
-                    ? 'bg-amber-400 text-[#050e22]'
-                    : 'bg-slate-800 text-amber-300 border border-slate-700'
-                }`}>
-                  {tier.tag}
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class={`text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full whitespace-nowrap ${item.badgeClass}`}>
+                  {item.badge}
                 </span>
-                <Icon name="uae" class="w-5 h-3.5" />
+                <Icon name={item.flag} class="w-6 h-4" />
               </div>
 
-              <h3 class="text-2xl font-black text-white mb-2">{tier.name}</h3>
-              <p class="text-3xl sm:text-4xl font-black text-amber-400 mb-3 font-mono">{tier.price}</p>
-              <p class="text-base text-slate-200 leading-relaxed mb-6">{tier.summary}</p>
+              <h3 class="text-2xl sm:text-3xl font-black text-white mb-2">{item.title}</h3>
+              <p class="text-3xl sm:text-4xl font-black text-amber-400 mb-4 font-mono">{item.price}</p>
+              <p class="text-base text-slate-200 leading-relaxed mb-6">{item.summary}</p>
 
               <ul class="space-y-3 mb-8">
-                {tier.features.map((feat) => (
+                {item.features.map((feat) => (
                   <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-100 font-medium">
                     <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
                     <span>{feat}</span>
@@ -210,80 +108,11 @@ const slTiers: Tier[] = [
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-bold whitespace-nowrap transition-all active:scale-95 ${
-                tier.featured
-                  ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg'
-                  : 'bg-sky-700 hover:bg-sky-800 text-white shadow-lg'
-              }`}
+              class={`w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-bold whitespace-nowrap transition-all active:scale-95 ${item.buttonClass}`}
               {...attrs}
             >
               <Icon name="chat" class="w-5 h-5" />
-              <span>Book on WhatsApp</span>
-            </a>
-          </div>
-        );
-      })}
-    </div>
-
-    <!-- Sri Lanka Packages -->
-    <div
-      data-pricing-panel="sri-lanka"
-      class={`grid grid-cols-1 lg:grid-cols-3 gap-8 ${defaultRegion === 'sri-lanka' ? '' : 'hidden'}`}
-    >
-      {slTiers.map((tier) => {
-        const waUrl = buildWhatsAppUrl({ location: 'lk', customMessage: tier.waMessage });
-        const attrs = getWhatsAppTrackingAttributes({
-          service: `Pricing - ${tier.name}`,
-          location: 'lk',
-          placement: 'pricing_card_lk'
-        });
-        return (
-          <div
-            class={`rounded-3xl p-8 flex flex-col justify-between transition-all card-glow-hover ${
-              tier.featured
-                ? 'bg-[#081736] border-2 border-emerald-400 shadow-2xl shadow-emerald-950/50'
-                : 'bg-[#081736]/80 border border-slate-800 hover:border-amber-500/50'
-            }`}
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap ${
-                  tier.featured
-                    ? 'bg-amber-400 text-[#050e22]'
-                    : 'bg-slate-800 text-emerald-300 border border-slate-700'
-                }`}>
-                  {tier.tag}
-                </span>
-                <Icon name="lk" class="w-5 h-3.5" />
-              </div>
-
-              <h3 class="text-2xl font-black text-white mb-2">{tier.name}</h3>
-              <p class="text-3xl sm:text-4xl font-black text-amber-400 mb-3 font-mono">{tier.price}</p>
-              <p class="text-base text-slate-200 leading-relaxed mb-6">{tier.summary}</p>
-
-              <ul class="space-y-3 mb-8">
-                {tier.features.map((feat) => (
-                  <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-100 font-medium">
-                    <Icon name="check" class="w-5 h-5 text-emerald-400 mt-0.5" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-base font-bold whitespace-nowrap transition-all active:scale-95 ${
-                tier.featured
-                  ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg'
-                  : 'bg-sky-700 hover:bg-sky-800 text-white shadow-lg'
-              }`}
-              {...attrs}
-            >
-              <Icon name="chat" class="w-5 h-5" />
-              <span>Book on WhatsApp</span>
+              <span>Get Free Quote on WhatsApp</span>
             </a>
           </div>
         );
@@ -291,41 +120,3 @@ const slTiers: Tier[] = [
     </div>
   </div>
 </section>
-
-{showSwitcher && (
-  <script>
-    function initPricingTabs() {
-      const buttons = document.querySelectorAll('.pricing-tab-btn');
-      const panels = document.querySelectorAll('[data-pricing-panel]');
-
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-pricing-tab');
-          buttons.forEach((b) => {
-            const active = b.getAttribute('data-pricing-tab') === target;
-            b.setAttribute('aria-selected', String(active));
-            b.className = `pricing-tab-btn inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm sm:text-base font-bold whitespace-nowrap transition-all cursor-pointer border ${
-              active
-                ? 'bg-amber-400 text-[#050e22] border-amber-300 shadow-lg'
-                : 'bg-[#081736] text-slate-200 border-slate-700 hover:border-amber-400'
-            }`;
-          });
-
-          panels.forEach((p) => {
-            if (p.getAttribute('data-pricing-panel') === target) {
-              p.classList.remove('hidden');
-            } else {
-              p.classList.add('hidden');
-            }
-          });
-        });
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPricingTabs);
-    } else {
-      initPricingTabs();
-    }
-  </script>
-)}
