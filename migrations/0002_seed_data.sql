@@ -13,7 +13,7 @@ INSERT OR IGNORE INTO "SiteSetting" ("key", "value", "description") VALUES
 ('phone_lk', '+94 77 809 1278', 'Sri Lanka Phone Line'),
 ('whatsapp_lk', '94778091278', 'Sri Lanka WhatsApp Number'),
 ('phone_uae', '+971 54 771 5370', 'Dubai Phone Line'),
-('whatsapp_uae', '971547713570', 'Dubai WhatsApp Number'),
+('whatsapp_uae', '971547715370', 'Dubai WhatsApp Number'),
 ('address_lk', 'Kegalle, Sri Lanka', 'Sri Lanka Office Address'),
 ('address_uae', 'Al Rigga, Deira, Dubai, UAE', 'Dubai Office Address');
 

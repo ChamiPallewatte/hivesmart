@@ -45,8 +45,8 @@ export const SITE_CONFIG = {
       city: 'Dubai',
       fullAddress: 'Al Rigga, Deira, Dubai, United Arab Emirates',
       phoneDisplay: '+971 54 771 5370',
-      whatsappNumber: '971547713570',
-      phoneTel: '+971547713570',
+      whatsappNumber: '971547715370',
+      phoneTel: '+971547715370',
       googleMapsUrl: 'https://maps.google.com/?q=Al+Rigga,+Dubai,+UAE',
       badge: 'Dubai / UAE Hub'
     } as ContactLocation

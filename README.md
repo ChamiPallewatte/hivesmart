@@ -17,7 +17,7 @@ Designed specifically to generate high-value client inquiries through frictionle
   - Zero form friction on the Contact page—all leads route straight to WhatsApp and phone.
   - Correct international format phone numbers:
     - **Sri Lanka Hub**: `+94 77 809 1278` (`https://wa.me/94778091278`)
-    - **Dubai Hub**: `+971 54 771 5370` (`https://wa.me/971547713570`)
+    - **Dubai Hub**: `+971 54 771 5370` (`https://wa.me/971547715370`)
 - **Technical SEO & Schema Markup**:
   - Full OpenGraph & Twitter Cards
   - Automated `sitemap-index.xml` and `robots.txt`
@@ -210,5 +210,5 @@ npx wrangler deploy
 ## 📞 Regional Contact Hubs
 
 - **Sri Lanka Office**: Kegalle, Sri Lanka • Direct: `+94 77 809 1278` • [WhatsApp Link](https://wa.me/94778091278)
-- **Dubai / UAE Office**: Al Rigga, Deira, Dubai, UAE • Direct: `+971 54 771 5370` • [WhatsApp Link](https://wa.me/971547713570)
+- **Dubai / UAE Office**: Al Rigga, Deira, Dubai, UAE • Direct: `+971 54 771 5370` • [WhatsApp Link](https://wa.me/971547715370)
 

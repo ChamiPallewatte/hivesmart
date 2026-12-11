@@ -59,7 +59,7 @@ Fired when a user searches via the prominent Hero or Services search bars.
 - `query`: Keyword typed by visitor (e.g., "WordPress", "ATS CV", "Android")
 
 ### Event: `phone_click`
-Fired when a user taps a direct phone call link (`tel:+94778091278` or `tel:+971547713570`).
+Fired when a user taps a direct phone call link (`tel:+94778091278` or `tel:+971547715370`).
 - `tel`: Telephone number dialed
 - `text`: Anchor link display text
 

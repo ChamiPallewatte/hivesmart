@@ -60,7 +60,7 @@ Because HiveSmart maintains regional hubs in **Kegalle, Sri Lanka** and **Al Rig
 - **Address**: Al Rigga, Deira, Dubai, UAE
 - **Phone Number**: `+971 54 771 5370`
 - **Website**: `https://hivesmart.io/services/website-development/`
-- **Appointment / Chat URL**: `https://wa.me/971547713570`
+- **Appointment / Chat URL**: `https://wa.me/971547715370`
 
 ---
 
